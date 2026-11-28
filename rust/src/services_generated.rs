@@ -354,25 +354,49 @@ impl RottentomatoesApi {
         &self,
         params: RottentomatoesBrowseFiltersParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-browse-filters", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-browse-filters",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn browse_movies(
         &self,
         params: RottentomatoesBrowseMoviesParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-browse-movies", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-browse-movies",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn browse_tv(
         &self,
         params: RottentomatoesBrowseTvParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-browse-tv", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-browse-tv",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn critic(&self, params: RottentomatoesCriticParams) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-critic", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-critic",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn critic_publications(
@@ -392,14 +416,26 @@ impl RottentomatoesApi {
         &self,
         params: RottentomatoesCriticReviewsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-critic-reviews", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-critic-reviews",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn critics_authors(
         &self,
         params: RottentomatoesCriticsAuthorsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-critics-authors", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-critics-authors",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn editorial_content(
@@ -419,14 +455,26 @@ impl RottentomatoesApi {
         &self,
         params: RottentomatoesEditorialDetailParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-editorial-detail", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-editorial-detail",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn editorial_search(
         &self,
         params: RottentomatoesEditorialSearchParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-editorial-search", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-editorial-search",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn editorial_section(
@@ -459,58 +507,118 @@ impl RottentomatoesApi {
         &self,
         params: RottentomatoesEditorialTermsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-editorial-terms", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-editorial-terms",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn editorial_types(
         &self,
         params: RottentomatoesEditorialTypesParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-editorial-types", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-editorial-types",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn episode(&self, params: RottentomatoesEpisodeParams) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-episode", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-episode",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn episode_reviews(
         &self,
         params: RottentomatoesEpisodeReviewsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-episode-reviews", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-episode-reviews",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn movie(&self, params: RottentomatoesMovieParams) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-movie", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-movie",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn movie_reviews(
         &self,
         params: RottentomatoesMovieReviewsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-movie-reviews", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-movie-reviews",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn movie_videos(
         &self,
         params: RottentomatoesMovieVideosParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-movie-videos", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-movie-videos",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn movies(&self, params: RottentomatoesMoviesParams) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-movies", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-movies",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn person(&self, params: RottentomatoesPersonParams) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-person", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-person",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn publication(
         &self,
         params: RottentomatoesPublicationParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-publication", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-publication",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn publication_reviews(
@@ -527,36 +635,72 @@ impl RottentomatoesApi {
     }
 
     pub async fn search(&self, params: RottentomatoesSearchParams) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-search", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-search",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn season(&self, params: RottentomatoesSeasonParams) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-season", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-season",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn season_reviews(
         &self,
         params: RottentomatoesSeasonReviewsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-season-reviews", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-season-reviews",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn series(&self, params: RottentomatoesSeriesParams) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-series", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-series",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn sitemap_urls(
         &self,
         params: RottentomatoesSitemapUrlsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-sitemap-urls", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-sitemap-urls",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn sitemaps(
         &self,
         params: RottentomatoesSitemapsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("rottentomatoes-sitemaps", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "rottentomatoes-sitemaps",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
 }
