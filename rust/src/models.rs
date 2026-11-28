@@ -17,51 +17,123 @@ pub struct ModelAppResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesBatchMovie {
-    #[serde(rename = "audience_consensus", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "audience_consensus",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub audience_consensus: Option<String>,
-    #[serde(rename = "audience_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "audience_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub audience_score: Option<ModelRottentomatoesScore>,
-    #[serde(rename = "call_to_action", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "call_to_action",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub call_to_action: Option<ModelRottentomatoesMovieCallToAction>,
-    #[serde(rename = "critics_consensus", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critics_consensus",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critics_consensus: Option<String>,
-    #[serde(rename = "critics_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critics_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critics_score: Option<ModelRottentomatoesScore>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "ems_id", default, skip_serializing_if = "Option::is_none")]
     pub ems_id: Option<String>,
-    #[serde(rename = "fandango_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fandango_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fandango_id: Option<String>,
-    #[serde(rename = "has_audience_all", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_audience_all",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_audience_all: Option<bool>,
-    #[serde(rename = "has_audience_verified", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_audience_verified",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_audience_verified: Option<bool>,
-    #[serde(rename = "has_critics_all", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_critics_all",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_critics_all: Option<bool>,
-    #[serde(rename = "has_critics_top", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_critics_top",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_critics_top: Option<bool>,
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
     #[serde(rename = "lifecycle", default, skip_serializing_if = "Option::is_none")]
     pub lifecycle: Option<ModelRottentomatoesMovieLifecycle>,
-    #[serde(rename = "media_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_type: Option<String>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
-    #[serde(rename = "poster_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "poster_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub poster_url: Option<String>,
-    #[serde(rename = "production_companies", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "production_companies",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub production_companies: Option<Vec<String>>,
-    #[serde(rename = "release_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "release_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub release_date: Option<String>,
-    #[serde(rename = "release_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "release_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub release_year: Option<String>,
     #[serde(rename = "releases", default, skip_serializing_if = "Option::is_none")]
     pub releases: Option<Vec<ModelRottentomatoesMovieRelease>>,
-    #[serde(rename = "rotten_tomatoes_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rotten_tomatoes_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rotten_tomatoes_id: Option<String>,
-    #[serde(rename = "runtime_minutes", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "runtime_minutes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub runtime_minutes: Option<i64>,
     #[serde(rename = "scores", default, skip_serializing_if = "Option::is_none")]
     pub scores: Option<ModelRottentomatoesMovieScoreSet>,
@@ -69,7 +141,11 @@ pub struct ModelRottentomatoesBatchMovie {
     pub title: Option<String>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
-    #[serde(rename = "where_to_watch", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "where_to_watch",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub where_to_watch: Option<Vec<ModelRottentomatoesWatchOffer>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -77,7 +153,11 @@ pub struct ModelRottentomatoesBatchMovie {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesBatchMoviesResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "movies", default, skip_serializing_if = "Option::is_none")]
     pub movies: Option<Vec<ModelRottentomatoesBatchMovie>>,
@@ -111,15 +191,27 @@ pub struct ModelRottentomatoesBrowseFilterValue {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesBrowseFiltersResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "filters", default, skip_serializing_if = "Option::is_none")]
     pub filters: Option<Vec<ModelRottentomatoesBrowseFilter>>,
     #[serde(rename = "list", default, skip_serializing_if = "Option::is_none")]
     pub list: Option<String>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -127,13 +219,25 @@ pub struct ModelRottentomatoesBrowseFiltersResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesBrowseItem {
-    #[serde(rename = "critics_review_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critics_review_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critics_review_count: Option<i64>,
-    #[serde(rename = "date_created", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "date_created",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub date_created: Option<String>,
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
-    #[serde(rename = "media_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_type: Option<String>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
@@ -141,7 +245,11 @@ pub struct ModelRottentomatoesBrowseItem {
     pub position: Option<i64>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    #[serde(rename = "tomatometer_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "tomatometer_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub tomatometer_score: Option<i64>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -153,7 +261,11 @@ pub struct ModelRottentomatoesBrowseItem {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesBrowseResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<ModelRottentomatoesBrowseItem>>,
@@ -163,11 +275,19 @@ pub struct ModelRottentomatoesBrowseResponse {
     pub list: Option<String>,
     #[serde(rename = "page_info", default, skip_serializing_if = "Option::is_none")]
     pub page_info: Option<ModelRottentomatoesReviewPageInfo>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -183,9 +303,17 @@ pub struct ModelRottentomatoesCriticAuthor {
     pub name: Option<String>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
-    #[serde(rename = "publication_label", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "publication_label",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub publication_label: Option<String>,
-    #[serde(rename = "publications", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "publications",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub publications: Option<Vec<ModelRottentomatoesCriticAuthorPublication>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -193,7 +321,11 @@ pub struct ModelRottentomatoesCriticAuthor {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesCriticAuthorPublication {
-    #[serde(rename = "editorial_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "editorial_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub editorial_url: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -207,19 +339,39 @@ pub struct ModelRottentomatoesCriticAuthorPublication {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesCriticPublication {
-    #[serde(rename = "editorial_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "editorial_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub editorial_url: Option<String>,
-    #[serde(rename = "encrypted_publication_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "encrypted_publication_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub encrypted_publication_id: Option<String>,
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
-    #[serde(rename = "is_top_publication", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_top_publication",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_top_publication: Option<bool>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "publication_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "publication_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub publication_id: Option<String>,
-    #[serde(rename = "tomatometer_approved", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "tomatometer_approved",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub tomatometer_approved: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -229,13 +381,25 @@ pub struct ModelRottentomatoesCriticPublication {
 pub struct ModelRottentomatoesCriticPublicationsResponse {
     #[serde(rename = "critic", default, skip_serializing_if = "Option::is_none")]
     pub critic: Option<ModelRottentomatoesReviewsSubject>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "page_info", default, skip_serializing_if = "Option::is_none")]
     pub page_info: Option<ModelRottentomatoesReviewPageInfo>,
-    #[serde(rename = "publications", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "publications",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub publications: Option<Vec<ModelRottentomatoesCriticPublication>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -245,41 +409,97 @@ pub struct ModelRottentomatoesCriticPublicationsResponse {
 pub struct ModelRottentomatoesCriticResponse {
     #[serde(rename = "biography", default, skip_serializing_if = "Option::is_none")]
     pub biography: Option<String>,
-    #[serde(rename = "critics_groups", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critics_groups",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critics_groups: Option<Vec<String>>,
-    #[serde(rename = "display_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "display_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub display_name: Option<String>,
-    #[serde(rename = "encrypted_critic_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "encrypted_critic_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub encrypted_critic_id: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "followers_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "followers_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub followers_count: Option<i64>,
-    #[serde(rename = "following_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "following_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub following_count: Option<i64>,
     #[serde(rename = "initials", default, skip_serializing_if = "Option::is_none")]
     pub initials: Option<String>,
-    #[serde(rename = "is_top_critic", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_top_critic",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_top_critic: Option<bool>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
-    #[serde(rename = "publication_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "publication_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub publication_count: Option<i64>,
-    #[serde(rename = "publications", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "publications",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub publications: Option<Vec<ModelRottentomatoesCriticPublication>>,
-    #[serde(rename = "recent_reviews", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "recent_reviews",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub recent_reviews: Option<Vec<ModelRottentomatoesMovieReview>>,
-    #[serde(rename = "review_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "review_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub review_count: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
-    #[serde(rename = "tomatometer_approved", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "tomatometer_approved",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub tomatometer_approved: Option<bool>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
     #[serde(rename = "vanity", default, skip_serializing_if = "Option::is_none")]
     pub vanity: Option<String>,
-    #[serde(rename = "website_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "website_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub website_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -293,11 +513,23 @@ pub struct ModelRottentomatoesCriticsAuthorsResponse {
     pub authors: Option<Vec<ModelRottentomatoesCriticAuthor>>,
     #[serde(rename = "before", default, skip_serializing_if = "Option::is_none")]
     pub before: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "has_next_page", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_next_page",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_next_page: Option<bool>,
-    #[serde(rename = "has_previous_page", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_previous_page",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_previous_page: Option<bool>,
     #[serde(rename = "inactive", default, skip_serializing_if = "Option::is_none")]
     pub inactive: Option<bool>,
@@ -305,15 +537,31 @@ pub struct ModelRottentomatoesCriticsAuthorsResponse {
     pub letter: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(rename = "next_cursor", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "next_cursor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub next_cursor: Option<String>,
-    #[serde(rename = "previous_cursor", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "previous_cursor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub previous_cursor: Option<String>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
     #[serde(rename = "search", default, skip_serializing_if = "Option::is_none")]
     pub search: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -325,13 +573,25 @@ pub struct ModelRottentomatoesEditorialContentItem {
     pub author_id: Option<i64>,
     #[serde(rename = "excerpt", default, skip_serializing_if = "Option::is_none")]
     pub excerpt: Option<String>,
-    #[serde(rename = "featured_media_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "featured_media_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub featured_media_id: Option<i64>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
-    #[serde(rename = "modified_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "modified_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub modified_at: Option<String>,
-    #[serde(rename = "published_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "published_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub published_at: Option<String>,
     #[serde(rename = "term_ids", default, skip_serializing_if = "Option::is_none")]
     pub term_ids: Option<Vec<i64>>,
@@ -347,9 +607,17 @@ pub struct ModelRottentomatoesEditorialContentItem {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesEditorialContentResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "has_next_page", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_next_page",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_next_page: Option<bool>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -357,13 +625,21 @@ pub struct ModelRottentomatoesEditorialContentResponse {
     pub operator: Option<String>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<i64>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
     #[serde(rename = "results", default, skip_serializing_if = "Option::is_none")]
     pub results: Option<Vec<ModelRottentomatoesEditorialContentItem>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "taxonomy", default, skip_serializing_if = "Option::is_none")]
     pub taxonomy: Option<String>,
@@ -371,7 +647,11 @@ pub struct ModelRottentomatoesEditorialContentResponse {
     pub term_ids: Option<Vec<i64>>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
-    #[serde(rename = "total_pages", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "total_pages",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub total_pages: Option<i64>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
@@ -391,13 +671,25 @@ pub struct ModelRottentomatoesEditorialContentType {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesEditorialContentTypesResponse {
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "types", default, skip_serializing_if = "Option::is_none")]
     pub types: Option<Vec<ModelRottentomatoesEditorialContentType>>,
-    #[serde(rename = "verified_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "verified_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub verified_at: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -417,7 +709,11 @@ pub struct ModelRottentomatoesEditorialDetailLink {
 pub struct ModelRottentomatoesEditorialDetailResponse {
     #[serde(rename = "body_html", default, skip_serializing_if = "Option::is_none")]
     pub body_html: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "headings", default, skip_serializing_if = "Option::is_none")]
     pub headings: Option<Vec<String>>,
@@ -427,17 +723,37 @@ pub struct ModelRottentomatoesEditorialDetailResponse {
     pub images: Option<Vec<String>>,
     #[serde(rename = "links", default, skip_serializing_if = "Option::is_none")]
     pub links: Option<Vec<ModelRottentomatoesEditorialDetailLink>>,
-    #[serde(rename = "modified_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "modified_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub modified_at: Option<String>,
-    #[serde(rename = "paragraphs", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "paragraphs",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub paragraphs: Option<Vec<String>>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
-    #[serde(rename = "published_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "published_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub published_at: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "subtitle", default, skip_serializing_if = "Option::is_none")]
     pub subtitle: Option<String>,
@@ -445,7 +761,11 @@ pub struct ModelRottentomatoesEditorialDetailResponse {
     pub title: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
-    #[serde(rename = "video_urls", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "video_urls",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub video_urls: Option<Vec<String>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -453,25 +773,45 @@ pub struct ModelRottentomatoesEditorialDetailResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesEditorialSearchResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "has_next_page", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_next_page",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_next_page: Option<bool>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<i64>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
     #[serde(rename = "results", default, skip_serializing_if = "Option::is_none")]
     pub results: Option<Vec<ModelRottentomatoesEditorialSearchResult>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
-    #[serde(rename = "total_pages", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "total_pages",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub total_pages: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -497,7 +837,11 @@ pub struct ModelRottentomatoesEditorialSearchResult {
 pub struct ModelRottentomatoesEditorialSectionItem {
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
-    #[serde(rename = "published_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "published_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub published_at: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -509,23 +853,43 @@ pub struct ModelRottentomatoesEditorialSectionItem {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesEditorialSectionResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "has_next_page", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_next_page",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_next_page: Option<bool>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<i64>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
     #[serde(rename = "results", default, skip_serializing_if = "Option::is_none")]
     pub results: Option<Vec<ModelRottentomatoesEditorialSectionItem>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    #[serde(rename = "total_pages", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "total_pages",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub total_pages: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -533,13 +897,29 @@ pub struct ModelRottentomatoesEditorialSectionResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesEditorialTaxonomiesResponse {
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
-    #[serde(rename = "taxonomies", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "taxonomies",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub taxonomies: Option<Vec<ModelRottentomatoesEditorialTaxonomy>>,
-    #[serde(rename = "verified_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "verified_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub verified_at: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -547,7 +927,11 @@ pub struct ModelRottentomatoesEditorialTaxonomiesResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesEditorialTaxonomy {
-    #[serde(rename = "hierarchical", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "hierarchical",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub hierarchical: Option<bool>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -563,7 +947,11 @@ pub struct ModelRottentomatoesEditorialTaxonomy {
 pub struct ModelRottentomatoesEditorialTerm {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
@@ -581,27 +969,47 @@ pub struct ModelRottentomatoesEditorialTerm {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesEditorialTermsResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "has_next_page", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_next_page",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_next_page: Option<bool>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<i64>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
     #[serde(rename = "results", default, skip_serializing_if = "Option::is_none")]
     pub results: Option<Vec<ModelRottentomatoesEditorialTerm>>,
     #[serde(rename = "search", default, skip_serializing_if = "Option::is_none")]
     pub search: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "taxonomy", default, skip_serializing_if = "Option::is_none")]
     pub taxonomy: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
-    #[serde(rename = "total_pages", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "total_pages",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub total_pages: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -611,21 +1019,41 @@ pub struct ModelRottentomatoesEditorialTermsResponse {
 pub struct ModelRottentomatoesEpisodeResponse {
     #[serde(rename = "air_date", default, skip_serializing_if = "Option::is_none")]
     pub air_date: Option<String>,
-    #[serde(rename = "audience_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "audience_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub audience_score: Option<ModelRottentomatoesScore>,
     #[serde(rename = "cast", default, skip_serializing_if = "Option::is_none")]
     pub cast: Option<Vec<ModelRottentomatoesPerson>>,
-    #[serde(rename = "critics_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critics_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critics_score: Option<ModelRottentomatoesScore>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "directors", default, skip_serializing_if = "Option::is_none")]
     pub directors: Option<Vec<ModelRottentomatoesPerson>>,
     #[serde(rename = "ems_id", default, skip_serializing_if = "Option::is_none")]
     pub ems_id: Option<String>,
-    #[serde(rename = "episode_number", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "episode_number",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub episode_number: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "genres", default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<String>>,
@@ -633,21 +1061,45 @@ pub struct ModelRottentomatoesEpisodeResponse {
     pub image_url: Option<String>,
     #[serde(rename = "lifecycle", default, skip_serializing_if = "Option::is_none")]
     pub lifecycle: Option<String>,
-    #[serde(rename = "media_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_type: Option<String>,
-    #[serde(rename = "parent_season", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "parent_season",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub parent_season: Option<ModelRottentomatoesSeasonSummary>,
-    #[serde(rename = "parent_series", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "parent_series",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub parent_series: Option<ModelRottentomatoesSeriesSummary>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
     #[serde(rename = "producers", default, skip_serializing_if = "Option::is_none")]
     pub producers: Option<Vec<ModelRottentomatoesPerson>>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
-    #[serde(rename = "season_number", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_number",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_number: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -661,7 +1113,11 @@ pub struct ModelRottentomatoesEpisodeResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesEpisodeVideo {
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "duration", default, skip_serializing_if = "Option::is_none")]
     pub duration: Option<String>,
@@ -669,7 +1125,11 @@ pub struct ModelRottentomatoesEpisodeVideo {
     pub thumbnail: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    #[serde(rename = "upload_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "upload_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub upload_date: Option<String>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -679,13 +1139,25 @@ pub struct ModelRottentomatoesEpisodeVideo {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesMovieCallToAction {
-    #[serde(rename = "button_text", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "button_text",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub button_text: Option<String>,
-    #[serde(rename = "lifecycle_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "lifecycle_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub lifecycle_date: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "window_text", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "window_text",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub window_text: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -707,7 +1179,11 @@ pub struct ModelRottentomatoesMovieRelease {
     pub country: Option<String>,
     #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
     pub date: Option<String>,
-    #[serde(rename = "distributors", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "distributors",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub distributors: Option<Vec<String>>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
@@ -717,41 +1193,85 @@ pub struct ModelRottentomatoesMovieRelease {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesMovieResponse {
-    #[serde(rename = "audience_reviews", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "audience_reviews",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub audience_reviews: Option<Vec<ModelRottentomatoesReview>>,
-    #[serde(rename = "audience_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "audience_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub audience_score: Option<ModelRottentomatoesScore>,
     #[serde(rename = "cast", default, skip_serializing_if = "Option::is_none")]
     pub cast: Option<Vec<ModelRottentomatoesPerson>>,
-    #[serde(rename = "content_rating", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "content_rating",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub content_rating: Option<String>,
-    #[serde(rename = "critics_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critics_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critics_score: Option<ModelRottentomatoesScore>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "directors", default, skip_serializing_if = "Option::is_none")]
     pub directors: Option<Vec<ModelRottentomatoesPerson>>,
     #[serde(rename = "ems_id", default, skip_serializing_if = "Option::is_none")]
     pub ems_id: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "genres", default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<String>>,
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
-    #[serde(rename = "media_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_type: Option<String>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
     #[serde(rename = "producers", default, skip_serializing_if = "Option::is_none")]
     pub producers: Option<Vec<ModelRottentomatoesPerson>>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
-    #[serde(rename = "release_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "release_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub release_date: Option<String>,
-    #[serde(rename = "reviews_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "reviews_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub reviews_url: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -763,21 +1283,53 @@ pub struct ModelRottentomatoesMovieResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesMovieReview {
-    #[serde(rename = "created_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "created_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub created_at: Option<String>,
-    #[serde(rename = "critic_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critic_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critic_url: Option<String>,
-    #[serde(rename = "critic_vanity", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critic_vanity",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critic_vanity: Option<String>,
-    #[serde(rename = "display_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "display_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub display_name: Option<String>,
-    #[serde(rename = "encrypted_critic_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "encrypted_critic_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub encrypted_critic_id: Option<String>,
-    #[serde(rename = "encrypted_publication_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "encrypted_publication_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub encrypted_publication_id: Option<String>,
-    #[serde(rename = "has_profanity", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_profanity",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_profanity: Option<bool>,
-    #[serde(rename = "has_spoilers", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_spoilers",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_spoilers: Option<bool>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -785,41 +1337,97 @@ pub struct ModelRottentomatoesMovieReview {
     pub language: Option<String>,
     #[serde(rename = "media", default, skip_serializing_if = "Option::is_none")]
     pub media: Option<ModelRottentomatoesReviewMedia>,
-    #[serde(rename = "original_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "original_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub original_score: Option<String>,
-    #[serde(rename = "publication", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "publication",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub publication: Option<String>,
-    #[serde(rename = "publication_approved", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "publication_approved",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub publication_approved: Option<bool>,
-    #[serde(rename = "publication_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "publication_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub publication_id: Option<String>,
-    #[serde(rename = "publication_review_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "publication_review_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub publication_review_url: Option<String>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<f64>,
-    #[serde(rename = "rating_label", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rating_label",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rating_label: Option<String>,
     #[serde(rename = "review", default, skip_serializing_if = "Option::is_none")]
     pub review: Option<String>,
-    #[serde(rename = "scheduled_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "scheduled_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub scheduled_at: Option<String>,
-    #[serde(rename = "score_sentiment", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "score_sentiment",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub score_sentiment: Option<String>,
     #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
-    #[serde(rename = "super_reviewer", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "super_reviewer",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub super_reviewer: Option<bool>,
-    #[serde(rename = "tomatometer_approved", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "tomatometer_approved",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub tomatometer_approved: Option<bool>,
-    #[serde(rename = "top_critic", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "top_critic",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub top_critic: Option<bool>,
-    #[serde(rename = "top_publication", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "top_publication",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub top_publication: Option<bool>,
-    #[serde(rename = "top_review", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "top_review",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub top_review: Option<bool>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
-    #[serde(rename = "updated_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "updated_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub updated_at: Option<String>,
     #[serde(rename = "verified", default, skip_serializing_if = "Option::is_none")]
     pub verified: Option<bool>,
@@ -829,13 +1437,29 @@ pub struct ModelRottentomatoesMovieReview {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesMovieScoreSet {
-    #[serde(rename = "audience_all", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "audience_all",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub audience_all: Option<ModelRottentomatoesScore>,
-    #[serde(rename = "audience_verified", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "audience_verified",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub audience_verified: Option<ModelRottentomatoesScore>,
-    #[serde(rename = "critics_all", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critics_all",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critics_all: Option<ModelRottentomatoesScore>,
-    #[serde(rename = "critics_top", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critics_top",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critics_top: Option<ModelRottentomatoesScore>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -843,35 +1467,67 @@ pub struct ModelRottentomatoesMovieScoreSet {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesMovieVideo {
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "duration", default, skip_serializing_if = "Option::is_none")]
     pub duration: Option<String>,
-    #[serde(rename = "duration_seconds", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "duration_seconds",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub duration_seconds: Option<String>,
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
-    #[serde(rename = "is_default", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_default",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_default: Option<bool>,
-    #[serde(rename = "is_red_band", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_red_band",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_red_band: Option<bool>,
     #[serde(rename = "media_id", default, skip_serializing_if = "Option::is_none")]
     pub media_id: Option<String>,
     #[serde(rename = "mpx_id", default, skip_serializing_if = "Option::is_none")]
     pub mpx_id: Option<String>,
-    #[serde(rename = "playable_file_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "playable_file_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub playable_file_url: Option<String>,
     #[serde(rename = "public_id", default, skip_serializing_if = "Option::is_none")]
     pub public_id: Option<String>,
-    #[serde(rename = "thumbnail_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "thumbnail_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub thumbnail_url: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
-    #[serde(rename = "video_page_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "video_page_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub video_page_url: Option<String>,
-    #[serde(rename = "video_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "video_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub video_type: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -879,15 +1535,27 @@ pub struct ModelRottentomatoesMovieVideo {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesMovieVideosResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "movie", default, skip_serializing_if = "Option::is_none")]
     pub movie: Option<ModelRottentomatoesReviewMovieSummary>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "videos", default, skip_serializing_if = "Option::is_none")]
     pub videos: Option<Vec<ModelRottentomatoesMovieVideo>>,
-    #[serde(rename = "videos_api_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "videos_api_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub videos_api_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -907,23 +1575,39 @@ pub struct ModelRottentomatoesPerson {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesPersonCredit {
-    #[serde(rename = "audience_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "audience_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub audience_score: Option<ModelRottentomatoesScore>,
     #[serde(rename = "credits", default, skip_serializing_if = "Option::is_none")]
     pub credits: Option<String>,
-    #[serde(rename = "critics_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critics_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critics_score: Option<ModelRottentomatoesScore>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
     #[serde(rename = "position", default, skip_serializing_if = "Option::is_none")]
     pub position: Option<i64>,
-    #[serde(rename = "poster_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "poster_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub poster_url: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
-    #[serde(rename = "years_featured", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "years_featured",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub years_featured: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -947,25 +1631,57 @@ pub struct ModelRottentomatoesPersonRatedTitle {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesPersonResponse {
-    #[serde(rename = "birth_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "birth_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub birth_date: Option<String>,
-    #[serde(rename = "birthplace", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "birthplace",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub birthplace: Option<String>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "ems_id", default, skip_serializing_if = "Option::is_none")]
     pub ems_id: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "filmography", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "filmography",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub filmography: Option<Vec<ModelRottentomatoesPersonCredit>>,
-    #[serde(rename = "filmography_api_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "filmography_api_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub filmography_api_url: Option<String>,
-    #[serde(rename = "highest_rated", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "highest_rated",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub highest_rated: Option<ModelRottentomatoesPersonRatedTitle>,
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
-    #[serde(rename = "lowest_rated", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "lowest_rated",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub lowest_rated: Option<ModelRottentomatoesPersonRatedTitle>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -973,9 +1689,17 @@ pub struct ModelRottentomatoesPersonResponse {
     pub page_info: Option<ModelRottentomatoesReviewPageInfo>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -985,25 +1709,53 @@ pub struct ModelRottentomatoesPersonResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesPublication {
-    #[serde(rename = "critic_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critic_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critic_count: Option<i64>,
     #[serde(rename = "critics", default, skip_serializing_if = "Option::is_none")]
     pub critics: Option<Vec<ModelRottentomatoesPublicationCritic>>,
-    #[serde(rename = "editorial_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "editorial_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub editorial_url: Option<String>,
-    #[serde(rename = "encrypted_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "encrypted_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub encrypted_id: Option<String>,
-    #[serde(rename = "followers_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "followers_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub followers_count: Option<i64>,
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
-    #[serde(rename = "is_top_publication", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_top_publication",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_top_publication: Option<bool>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "review_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "review_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub review_count: Option<i64>,
-    #[serde(rename = "tomatometer_approved", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "tomatometer_approved",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub tomatometer_approved: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1011,19 +1763,39 @@ pub struct ModelRottentomatoesPublication {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesPublicationCritic {
-    #[serde(rename = "display_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "display_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub display_name: Option<String>,
-    #[serde(rename = "encrypted_critic_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "encrypted_critic_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub encrypted_critic_id: Option<String>,
     #[serde(rename = "image_url", default, skip_serializing_if = "Option::is_none")]
     pub image_url: Option<String>,
     #[serde(rename = "initials", default, skip_serializing_if = "Option::is_none")]
     pub initials: Option<String>,
-    #[serde(rename = "is_top_critic", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_top_critic",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_top_critic: Option<bool>,
-    #[serde(rename = "rotten_tomatoes_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rotten_tomatoes_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rotten_tomatoes_url: Option<String>,
-    #[serde(rename = "tomatometer_approved", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "tomatometer_approved",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub tomatometer_approved: Option<bool>,
     #[serde(rename = "vanity", default, skip_serializing_if = "Option::is_none")]
     pub vanity: Option<String>,
@@ -1033,9 +1805,17 @@ pub struct ModelRottentomatoesPublicationCritic {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesPublicationResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "publication", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "publication",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub publication: Option<ModelRottentomatoesPublication>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1043,17 +1823,33 @@ pub struct ModelRottentomatoesPublicationResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesReview {
-    #[serde(rename = "display_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "display_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub display_date: Option<String>,
-    #[serde(rename = "display_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "display_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub display_name: Option<String>,
-    #[serde(rename = "fandango_review", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fandango_review",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fandango_review: Option<bool>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<f64>,
     #[serde(rename = "rating_id", default, skip_serializing_if = "Option::is_none")]
     pub rating_id: Option<String>,
-    #[serde(rename = "rating_range", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rating_range",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rating_range: Option<String>,
     #[serde(rename = "review", default, skip_serializing_if = "Option::is_none")]
     pub review: Option<String>,
@@ -1067,7 +1863,11 @@ pub struct ModelRottentomatoesReview {
 pub struct ModelRottentomatoesReviewMedia {
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
-    #[serde(rename = "poster_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "poster_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub poster_url: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -1081,7 +1881,11 @@ pub struct ModelRottentomatoesReviewMedia {
 pub struct ModelRottentomatoesReviewMovieSummary {
     #[serde(rename = "ems_id", default, skip_serializing_if = "Option::is_none")]
     pub ems_id: Option<String>,
-    #[serde(rename = "media_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_type: Option<String>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
@@ -1095,13 +1899,29 @@ pub struct ModelRottentomatoesReviewMovieSummary {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesReviewPageInfo {
-    #[serde(rename = "end_cursor", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "end_cursor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub end_cursor: Option<String>,
-    #[serde(rename = "has_next_page", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_next_page",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_next_page: Option<bool>,
-    #[serde(rename = "has_previous_page", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "has_previous_page",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_previous_page: Option<bool>,
-    #[serde(rename = "start_cursor", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "start_cursor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub start_cursor: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1109,9 +1929,17 @@ pub struct ModelRottentomatoesReviewPageInfo {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesReviewsRenderInfo {
-    #[serde(rename = "load_more_clicks", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "load_more_clicks",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub load_more_clicks: Option<i64>,
-    #[serde(rename = "pages_fetched", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pages_fetched",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pages_fetched: Option<i64>,
     #[serde(rename = "total_ms", default, skip_serializing_if = "Option::is_none")]
     pub total_ms: Option<i64>,
@@ -1121,7 +1949,11 @@ pub struct ModelRottentomatoesReviewsRenderInfo {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesReviewsResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -1129,17 +1961,33 @@ pub struct ModelRottentomatoesReviewsResponse {
     pub movie: Option<ModelRottentomatoesReviewMovieSummary>,
     #[serde(rename = "page_info", default, skip_serializing_if = "Option::is_none")]
     pub page_info: Option<ModelRottentomatoesReviewPageInfo>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
     #[serde(rename = "render", default, skip_serializing_if = "Option::is_none")]
     pub render: Option<ModelRottentomatoesReviewsRenderInfo>,
-    #[serde(rename = "render_error", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "render_error",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub render_error: Option<String>,
     #[serde(rename = "reviews", default, skip_serializing_if = "Option::is_none")]
     pub reviews: Option<Vec<ModelRottentomatoesMovieReview>>,
-    #[serde(rename = "reviews_api_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "reviews_api_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub reviews_api_url: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "subject", default, skip_serializing_if = "Option::is_none")]
     pub subject: Option<ModelRottentomatoesReviewsSubject>,
@@ -1157,7 +2005,11 @@ pub struct ModelRottentomatoesReviewsSubject {
     pub ems_id: Option<String>,
     #[serde(rename = "kind", default, skip_serializing_if = "Option::is_none")]
     pub kind: Option<String>,
-    #[serde(rename = "media_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_type: Option<String>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
@@ -1171,27 +2023,63 @@ pub struct ModelRottentomatoesReviewsSubject {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesScore {
-    #[serde(rename = "average_rating", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "average_rating",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub average_rating: Option<String>,
-    #[serde(rename = "banded_rating_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "banded_rating_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub banded_rating_count: Option<String>,
     #[serde(rename = "certified", default, skip_serializing_if = "Option::is_none")]
     pub certified: Option<bool>,
-    #[serde(rename = "liked_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "liked_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub liked_count: Option<i64>,
-    #[serde(rename = "not_liked_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "not_liked_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub not_liked_count: Option<i64>,
-    #[serde(rename = "rating_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rating_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rating_count: Option<i64>,
-    #[serde(rename = "review_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "review_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub review_count: Option<i64>,
-    #[serde(rename = "reviews_page_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "reviews_page_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub reviews_page_url: Option<String>,
     #[serde(rename = "score", default, skip_serializing_if = "Option::is_none")]
     pub score: Option<i64>,
-    #[serde(rename = "score_percent", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "score_percent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub score_percent: Option<String>,
-    #[serde(rename = "score_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "score_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub score_type: Option<String>,
     #[serde(rename = "sentiment", default, skip_serializing_if = "Option::is_none")]
     pub sentiment: Option<String>,
@@ -1205,7 +2093,11 @@ pub struct ModelRottentomatoesScore {
 pub struct ModelRottentomatoesSearchMovie {
     #[serde(rename = "cast", default, skip_serializing_if = "Option::is_none")]
     pub cast: Option<String>,
-    #[serde(rename = "certified_fresh", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "certified_fresh",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub certified_fresh: Option<bool>,
     #[serde(rename = "end_year", default, skip_serializing_if = "Option::is_none")]
     pub end_year: Option<String>,
@@ -1213,15 +2105,31 @@ pub struct ModelRottentomatoesSearchMovie {
     pub image_url: Option<String>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
-    #[serde(rename = "release_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "release_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub release_year: Option<String>,
-    #[serde(rename = "start_year", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "start_year",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub start_year: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    #[serde(rename = "tomatometer_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "tomatometer_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub tomatometer_score: Option<i64>,
-    #[serde(rename = "tomatometer_sentiment", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "tomatometer_sentiment",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub tomatometer_sentiment: Option<String>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -1231,7 +2139,11 @@ pub struct ModelRottentomatoesSearchMovie {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesSearchResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -1239,7 +2151,11 @@ pub struct ModelRottentomatoesSearchResponse {
     pub query: Option<String>,
     #[serde(rename = "results", default, skip_serializing_if = "Option::is_none")]
     pub results: Option<Vec<ModelRottentomatoesSearchMovie>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1249,9 +2165,17 @@ pub struct ModelRottentomatoesSearchResponse {
 pub struct ModelRottentomatoesSeasonEpisode {
     #[serde(rename = "air_date", default, skip_serializing_if = "Option::is_none")]
     pub air_date: Option<String>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
-    #[serde(rename = "episode_number", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "episode_number",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub episode_number: Option<String>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
@@ -1265,23 +2189,43 @@ pub struct ModelRottentomatoesSeasonEpisode {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesSeasonResponse {
-    #[serde(rename = "audience_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "audience_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub audience_score: Option<ModelRottentomatoesScore>,
     #[serde(rename = "cast", default, skip_serializing_if = "Option::is_none")]
     pub cast: Option<Vec<ModelRottentomatoesPerson>>,
-    #[serde(rename = "critics_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critics_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critics_score: Option<ModelRottentomatoesScore>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "directors", default, skip_serializing_if = "Option::is_none")]
     pub directors: Option<Vec<ModelRottentomatoesPerson>>,
     #[serde(rename = "ems_id", default, skip_serializing_if = "Option::is_none")]
     pub ems_id: Option<String>,
-    #[serde(rename = "episode_count", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "episode_count",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub episode_count: Option<i64>,
     #[serde(rename = "episodes", default, skip_serializing_if = "Option::is_none")]
     pub episodes: Option<Vec<ModelRottentomatoesSeasonEpisode>>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "genres", default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<String>>,
@@ -1289,21 +2233,45 @@ pub struct ModelRottentomatoesSeasonResponse {
     pub image_url: Option<String>,
     #[serde(rename = "lifecycle", default, skip_serializing_if = "Option::is_none")]
     pub lifecycle: Option<String>,
-    #[serde(rename = "media_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_type: Option<String>,
-    #[serde(rename = "parent_series", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "parent_series",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub parent_series: Option<ModelRottentomatoesSeriesSummary>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
     #[serde(rename = "producers", default, skip_serializing_if = "Option::is_none")]
     pub producers: Option<Vec<ModelRottentomatoesPerson>>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
-    #[serde(rename = "release_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "release_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub release_date: Option<String>,
-    #[serde(rename = "season_number", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_number",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_number: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -1319,7 +2287,11 @@ pub struct ModelRottentomatoesSeasonSummary {
     pub ems_id: Option<String>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
-    #[serde(rename = "season_number", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "season_number",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub season_number: Option<i64>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -1331,15 +2303,31 @@ pub struct ModelRottentomatoesSeasonSummary {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesSeriesResponse {
-    #[serde(rename = "audience_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "audience_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub audience_score: Option<ModelRottentomatoesScore>,
     #[serde(rename = "cast", default, skip_serializing_if = "Option::is_none")]
     pub cast: Option<Vec<ModelRottentomatoesPerson>>,
-    #[serde(rename = "content_rating", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "content_rating",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub content_rating: Option<String>,
-    #[serde(rename = "critics_score", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "critics_score",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub critics_score: Option<ModelRottentomatoesScore>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "directors", default, skip_serializing_if = "Option::is_none")]
     pub directors: Option<Vec<ModelRottentomatoesPerson>>,
@@ -1347,7 +2335,11 @@ pub struct ModelRottentomatoesSeriesResponse {
     pub ems_id: Option<String>,
     #[serde(rename = "end_date", default, skip_serializing_if = "Option::is_none")]
     pub end_date: Option<String>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "genres", default, skip_serializing_if = "Option::is_none")]
     pub genres: Option<Vec<String>>,
@@ -1355,21 +2347,41 @@ pub struct ModelRottentomatoesSeriesResponse {
     pub image_url: Option<String>,
     #[serde(rename = "lifecycle", default, skip_serializing_if = "Option::is_none")]
     pub lifecycle: Option<String>,
-    #[serde(rename = "media_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_type: Option<String>,
-    #[serde(rename = "number_of_seasons", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "number_of_seasons",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub number_of_seasons: Option<i64>,
     #[serde(rename = "path", default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
     #[serde(rename = "producers", default, skip_serializing_if = "Option::is_none")]
     pub producers: Option<Vec<ModelRottentomatoesPerson>>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
     #[serde(rename = "seasons", default, skip_serializing_if = "Option::is_none")]
     pub seasons: Option<Vec<ModelRottentomatoesTvseason>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
-    #[serde(rename = "start_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "start_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub start_date: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -1399,7 +2411,11 @@ pub struct ModelRottentomatoesSitemap {
     pub family: Option<String>,
     #[serde(rename = "index", default, skip_serializing_if = "Option::is_none")]
     pub index: Option<i64>,
-    #[serde(rename = "last_modified", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "last_modified",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub last_modified: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -1411,13 +2427,25 @@ pub struct ModelRottentomatoesSitemap {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesSitemapIndexResponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
     #[serde(rename = "sitemaps", default, skip_serializing_if = "Option::is_none")]
     pub sitemaps: Option<Vec<ModelRottentomatoesSitemap>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1425,7 +2453,11 @@ pub struct ModelRottentomatoesSitemapIndexResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesSitemapUrl {
-    #[serde(rename = "last_modified", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "last_modified",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub last_modified: Option<String>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -1435,7 +2467,11 @@ pub struct ModelRottentomatoesSitemapUrl {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesSitemapUrlresponse {
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "has_more", default, skip_serializing_if = "Option::is_none")]
     pub has_more: Option<bool>,
@@ -1445,9 +2481,17 @@ pub struct ModelRottentomatoesSitemapUrlresponse {
     pub name: Option<String>,
     #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i64>,
-    #[serde(rename = "public_page_derived", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "public_page_derived",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_page_derived: Option<bool>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -1471,7 +2515,11 @@ pub struct ModelRottentomatoesTvseason {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelRottentomatoesWatchOffer {
-    #[serde(rename = "availability_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "availability_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub availability_date: Option<String>,
     #[serde(rename = "license", default, skip_serializing_if = "Option::is_none")]
     pub license: Option<String>,
@@ -1481,7 +2529,11 @@ pub struct ModelRottentomatoesWatchOffer {
     pub preorder: Option<bool>,
     #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
     pub price: Option<String>,
-    #[serde(rename = "provider_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "provider_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub provider_id: Option<String>,
     #[serde(rename = "quality", default, skip_serializing_if = "Option::is_none")]
     pub quality: Option<String>,

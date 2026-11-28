@@ -1,4 +1,6 @@
-use crawlora_rottentomatoes::{Client, RottentomatoesBrowseFiltersParams, ModelRottentomatoesBrowseFiltersResponseDoc};
+use crawlora_rottentomatoes::{
+    Client, ModelRottentomatoesBrowseFiltersResponseDoc, RottentomatoesBrowseFiltersParams,
+};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
