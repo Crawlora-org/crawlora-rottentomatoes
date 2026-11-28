@@ -1,0 +1,6324 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.BatchMovie": {
+      "properties": {
+        "audience_consensus": {
+          "description": "Audience consensus sentence, when the title has one.",
+          "type": "string"
+        },
+        "audience_score": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Popcornmeter score as the movie page shows it."
+        },
+        "call_to_action": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.MovieCallToAction"
+            }
+          ],
+          "description": "Primary call to action shown for the title, such as a ticket link."
+        },
+        "critics_consensus": {
+          "description": "Critics consensus sentence, when the title has one.",
+          "type": "string"
+        },
+        "critics_score": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Tomatometer score as the movie page shows it."
+        },
+        "description": {
+          "description": "Short synopsis of the movie.",
+          "type": "string"
+        },
+        "ems_id": {
+          "description": "Rotten Tomatoes' own unique id of the movie.",
+          "type": "string"
+        },
+        "fandango_id": {
+          "description": "Fandango's numeric movie id.",
+          "type": "string"
+        },
+        "has_audience_all": {
+          "description": "Whether audience reviews and ratings exist at all, and for verified\nticket holders only.",
+          "example": true,
+          "type": "boolean"
+        },
+        "has_audience_verified": {
+          "example": true,
+          "type": "boolean"
+        },
+        "has_critics_all": {
+          "description": "Whether critic reviews exist at all, and for top critics only.",
+          "example": true,
+          "type": "boolean"
+        },
+        "has_critics_top": {
+          "example": true,
+          "type": "boolean"
+        },
+        "image_url": {
+          "description": "URL of the primary image.",
+          "type": "string"
+        },
+        "lifecycle": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.MovieLifecycle"
+            }
+          ],
+          "description": "Current lifecycle of the title, such as `IN_THEATERS`."
+        },
+        "media_type": {
+          "description": "Kind of title, always `Movie` here.",
+          "example": "Movie",
+          "type": "string"
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the movie, such as `/m/clayface`.",
+          "type": "string"
+        },
+        "poster_url": {
+          "description": "URL of the poster image.",
+          "type": "string"
+        },
+        "production_companies": {
+          "description": "Production companies behind the movie.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "release_date": {
+          "description": "Release date of the movie in the United States, such as `2026-10-23`.",
+          "type": "string"
+        },
+        "release_year": {
+          "description": "Year of release, such as `2026`.",
+          "type": "string"
+        },
+        "releases": {
+          "description": "Release runs, by country and type.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.MovieRelease"
+          },
+          "type": "array"
+        },
+        "rotten_tomatoes_id": {
+          "description": "Rotten Tomatoes' legacy numeric movie id.",
+          "type": "string"
+        },
+        "runtime_minutes": {
+          "description": "Runtime in minutes.",
+          "type": "integer"
+        },
+        "scores": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.MovieScoreSet"
+            }
+          ],
+          "description": "Every score variant the upstream reports: all critics, top critics, all\naudience and verified audience."
+        },
+        "title": {
+          "description": "Title of the movie.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the movie.",
+          "type": "string"
+        },
+        "where_to_watch": {
+          "description": "Where the title can be streamed, rented or bought. Public provider links\nonly; no playable media URL is returned.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.WatchOffer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.BatchMoviesResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "UTC time, to the second, when the data was fetched.",
+          "example": "2026-10-30T00:12:00Z",
+          "type": "string"
+        },
+        "movies": {
+          "description": "Movie details, in the order the identifiers were requested.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.BatchMovie"
+          },
+          "type": "array"
+        },
+        "not_found": {
+          "description": "Identifiers that resolved to no movie, in request order.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.BrowseFilter": {
+      "properties": {
+        "key": {
+          "example": "genres",
+          "type": "string"
+        },
+        "label": {
+          "example": "Genre",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.BrowseFilterValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.BrowseFilterValue": {
+      "properties": {
+        "label": {
+          "example": "Action",
+          "type": "string"
+        },
+        "value": {
+          "example": "action",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.BrowseFiltersResponse": {
+      "properties": {
+        "fetched_at": {
+          "example": "2026-09-26T10:00:00Z",
+          "type": "string"
+        },
+        "filters": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.BrowseFilter"
+          },
+          "type": "array"
+        },
+        "list": {
+          "example": "movies_in_theaters",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "example": true,
+          "type": "boolean"
+        },
+        "source_url": {
+          "example": "https://www.rottentomatoes.com/browse/movies_in_theaters/sort:popular",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.BrowseItem": {
+      "properties": {
+        "critics_review_count": {
+          "description": "Number of critic reviews behind the Tomatometer score.",
+          "example": 136,
+          "type": "integer"
+        },
+        "date_created": {
+          "description": "Release date text shown on the browse card, such as `2026`.",
+          "example": "2026",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the poster image.",
+          "type": "string"
+        },
+        "media_type": {
+          "description": "Kind of title, such as `Movie`.",
+          "example": "Movie",
+          "type": "string"
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the title page, such as `/m/wildwood_nj`.",
+          "example": "/m/wildwood_nj",
+          "type": "string"
+        },
+        "position": {
+          "description": "Position of the title in the returned list, starting at 1.",
+          "example": 1,
+          "type": "integer"
+        },
+        "title": {
+          "description": "Title name as shown on the browse card.",
+          "example": "Wildwood, NJ",
+          "type": "string"
+        },
+        "tomatometer_score": {
+          "description": "Tomatometer critics score, as a percentage.",
+          "example": 87,
+          "type": "integer"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the title.",
+          "example": "https://www.rottentomatoes.com/m/wildwood_nj",
+          "type": "string"
+        },
+        "video": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.EpisodeVideo"
+            }
+          ],
+          "description": "Featured video of the title, when Rotten Tomatoes provides one."
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.BrowseResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "items": {
+          "description": "Titles on this page of the browse list.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.BrowseItem"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "description": "Maximum number of rows requested.",
+          "example": 10,
+          "type": "integer"
+        },
+        "list": {
+          "description": "Browse list that was returned, such as `movies_in_theaters`.",
+          "example": "movies_in_theaters",
+          "type": "string"
+        },
+        "page_info": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.ReviewPageInfo"
+            }
+          ],
+          "description": "Paging information. Pass `end_cursor` as `after` to get the next page."
+        },
+        "public_page_derived": {
+          "description": "Always `true`: the data comes from publicly visible Rotten Tomatoes pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "sort": {
+          "description": "Sort order applied to the list, such as `popular`.",
+          "example": "popular",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.rottentomatoes.com/browse/movies_in_theaters/sort:popular",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the browse list, as Rotten Tomatoes shows it.",
+          "example": "Movies in Theaters (2026)",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.CriticAuthor": {
+      "properties": {
+        "badges": {
+          "example": [
+            "Individually approved"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "Mae Abdulbaki",
+          "type": "string"
+        },
+        "path": {
+          "example": "/critics/mae-abdulbaki",
+          "type": "string"
+        },
+        "publication_label": {
+          "example": "when published by",
+          "type": "string"
+        },
+        "publications": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.CriticAuthorPublication"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.CriticAuthorPublication": {
+      "properties": {
+        "editorial_url": {
+          "example": "https://example.com/reviews",
+          "type": "string"
+        },
+        "id": {
+          "example": "2784",
+          "type": "string"
+        },
+        "name": {
+          "example": "Firstpost",
+          "type": "string"
+        },
+        "path": {
+          "example": "/critics/source/2784",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.CriticPublication": {
+      "properties": {
+        "editorial_url": {
+          "description": "Publication's editorial site URL, when provided.",
+          "example": "http://www.timeout.com",
+          "type": "string"
+        },
+        "encrypted_publication_id": {
+          "description": "Rotten Tomatoes' encrypted publication id.",
+          "example": "1XrAqGrw",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "Logo/image URL of the publication.",
+          "type": "string"
+        },
+        "is_top_publication": {
+          "description": "Whether Rotten Tomatoes counts it as a top publication.",
+          "example": true,
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Publication name, such as `Empire Magazine`.",
+          "example": "Empire Magazine",
+          "type": "string"
+        },
+        "publication_id": {
+          "description": "Rotten Tomatoes' numeric publication id.",
+          "example": "148",
+          "type": "string"
+        },
+        "tomatometer_approved": {
+          "description": "Whether the publication is Tomatometer-approved.",
+          "example": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.CriticPublicationsResponse": {
+      "properties": {
+        "critic": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.ReviewsSubject"
+            }
+          ],
+          "description": "Critic the publications belong to."
+        },
+        "fetched_at": {
+          "description": "UTC time, to the second, when the data was fetched.",
+          "example": "2026-10-29T09:00:00Z",
+          "type": "string"
+        },
+        "page_info": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.ReviewPageInfo"
+            }
+          ],
+          "description": "Paging information. Only the first page is served today; end_cursor is\nreported for callers that want to detect more."
+        },
+        "publications": {
+          "description": "Publications the critic writes for.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.CriticPublication"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "Rotten Tomatoes page that was rendered.",
+          "example": "https://www.rottentomatoes.com/critic/mark-kermode",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.CriticResponse": {
+      "properties": {
+        "biography": {
+          "description": "Biography, when Rotten Tomatoes provides one.",
+          "type": "string"
+        },
+        "critics_groups": {
+          "description": "Critics groups the critic belongs to.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "display_name": {
+          "description": "Display name as Rotten Tomatoes prints it.",
+          "example": "Mark Kermode",
+          "type": "string"
+        },
+        "encrypted_critic_id": {
+          "description": "Rotten Tomatoes' encrypted critic id.",
+          "example": "5rPoepZe",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "UTC time, to the second, when the profile was fetched.",
+          "example": "2026-10-29T09:00:00Z",
+          "type": "string"
+        },
+        "followers_count": {
+          "description": "Number of accounts following the critic.",
+          "example": 0,
+          "type": "integer"
+        },
+        "following_count": {
+          "description": "Number of accounts the critic follows.",
+          "example": 0,
+          "type": "integer"
+        },
+        "initials": {
+          "description": "Initials used for the avatar fallback.",
+          "example": "MK",
+          "type": "string"
+        },
+        "is_top_critic": {
+          "description": "Whether Rotten Tomatoes counts the critic as a top critic.",
+          "example": true,
+          "type": "boolean"
+        },
+        "path": {
+          "description": "Rotten Tomatoes profile path.",
+          "example": "/critic/mark-kermode",
+          "type": "string"
+        },
+        "publication_count": {
+          "description": "Number of publications Rotten Tomatoes reports.",
+          "example": 2,
+          "type": "integer"
+        },
+        "publications": {
+          "description": "Publications the critic writes for, as embedded in the profile payload.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.CriticPublication"
+          },
+          "type": "array"
+        },
+        "recent_reviews": {
+          "description": "Most recent reviews embedded in the profile payload.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.MovieReview"
+          },
+          "type": "array"
+        },
+        "review_count": {
+          "description": "Number of published reviews Rotten Tomatoes reports.",
+          "example": 3218,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "Rotten Tomatoes page that was rendered.",
+          "example": "https://www.rottentomatoes.com/critic/mark-kermode",
+          "type": "string"
+        },
+        "tomatometer_approved": {
+          "description": "Whether the critic is Tomatometer-approved.",
+          "example": true,
+          "type": "boolean"
+        },
+        "url": {
+          "description": "Absolute Rotten Tomatoes profile URL.",
+          "example": "https://www.rottentomatoes.com/critic/mark-kermode",
+          "type": "string"
+        },
+        "vanity": {
+          "description": "Vanity handle, the last segment of the profile path.",
+          "example": "mark-kermode",
+          "type": "string"
+        },
+        "website_url": {
+          "description": "Personal site URL, when provided.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.CriticsAuthorsResponse": {
+      "properties": {
+        "after": {
+          "example": "",
+          "type": "string"
+        },
+        "authors": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.CriticAuthor"
+          },
+          "type": "array"
+        },
+        "before": {
+          "example": "",
+          "type": "string"
+        },
+        "fetched_at": {
+          "example": "2026-09-26T10:00:00Z",
+          "type": "string"
+        },
+        "has_next_page": {
+          "example": true,
+          "type": "boolean"
+        },
+        "has_previous_page": {
+          "example": false,
+          "type": "boolean"
+        },
+        "inactive": {
+          "example": false,
+          "type": "boolean"
+        },
+        "letter": {
+          "example": "a",
+          "type": "string"
+        },
+        "limit": {
+          "example": 100,
+          "type": "integer"
+        },
+        "next_cursor": {
+          "example": "MQ==",
+          "type": "string"
+        },
+        "previous_cursor": {
+          "example": "MA==",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "example": true,
+          "type": "boolean"
+        },
+        "search": {
+          "example": "",
+          "type": "string"
+        },
+        "source_url": {
+          "example": "https://www.rottentomatoes.com/napi/critics/authors?isInactiveCriticsList=false&letter=a&pageCount=100&userToken=null",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialContentItem": {
+      "properties": {
+        "author_id": {
+          "example": 944,
+          "type": "integer"
+        },
+        "excerpt": {
+          "example": "A ranked guide to essential 21st century biopics.",
+          "type": "string"
+        },
+        "featured_media_id": {
+          "example": 297622,
+          "type": "integer"
+        },
+        "id": {
+          "example": 297618,
+          "type": "integer"
+        },
+        "modified_at": {
+          "example": "2026-09-25T09:04:07",
+          "type": "string"
+        },
+        "published_at": {
+          "example": "2026-09-25T09:04:07",
+          "type": "string"
+        },
+        "term_ids": {
+          "example": [
+            121877,
+            121876
+          ],
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "title": {
+          "example": "Essential 21st Century Biopics Ranked",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "article",
+            "guide",
+            "gallery",
+            "hub-subpage",
+            "non-rt-publication",
+            "rt-hub",
+            "how-to",
+            "otg-article",
+            "prev",
+            "rt_poll",
+            "page"
+          ],
+          "example": "guide",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://editorial.rottentomatoes.com/guide/essential-21st-century-biopic-movies/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialContentResponse": {
+      "properties": {
+        "fetched_at": {
+          "example": "2026-09-26T10:00:00Z",
+          "type": "string"
+        },
+        "has_next_page": {
+          "example": true,
+          "type": "boolean"
+        },
+        "limit": {
+          "example": 20,
+          "type": "integer"
+        },
+        "operator": {
+          "enum": [
+            "AND",
+            "OR"
+          ],
+          "example": "OR",
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "public_page_derived": {
+          "example": true,
+          "type": "boolean"
+        },
+        "query": {
+          "example": "horror",
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.EditorialContentItem"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "example": "https://editorial.rottentomatoes.com/wp-json/wp/v2/guide?page=1&per_page=20",
+          "type": "string"
+        },
+        "taxonomy": {
+          "enum": [
+            "categories",
+            "tags",
+            "related-movie-id",
+            "related-tv-season-id",
+            "related-tv-series-id",
+            "related-tv-episode-id",
+            "related-celebrity-id",
+            "publication",
+            "franchise",
+            "coauthors"
+          ],
+          "example": "related-movie-id",
+          "type": "string"
+        },
+        "term_ids": {
+          "example": [
+            121877,
+            121876
+          ],
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 1194,
+          "type": "integer"
+        },
+        "total_pages": {
+          "example": 60,
+          "type": "integer"
+        },
+        "type": {
+          "enum": [
+            "article",
+            "guide",
+            "gallery",
+            "hub-subpage",
+            "non-rt-publication",
+            "rt-hub",
+            "how-to",
+            "otg-article",
+            "prev",
+            "rt_poll",
+            "pages"
+          ],
+          "example": "guide",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialContentType": {
+      "properties": {
+        "label": {
+          "example": "Guides",
+          "type": "string"
+        },
+        "value": {
+          "enum": [
+            "article",
+            "guide",
+            "gallery",
+            "hub-subpage",
+            "non-rt-publication",
+            "rt-hub",
+            "how-to",
+            "otg-article",
+            "prev",
+            "rt_poll",
+            "pages"
+          ],
+          "example": "guide",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialContentTypesResponse": {
+      "properties": {
+        "public_page_derived": {
+          "example": true,
+          "type": "boolean"
+        },
+        "source_url": {
+          "example": "https://editorial.rottentomatoes.com/wp-json/wp/v2/types",
+          "type": "string"
+        },
+        "types": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.EditorialContentType"
+          },
+          "type": "array"
+        },
+        "verified_at": {
+          "example": "2026-09-26",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialDetailLink": {
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialDetailResponse": {
+      "properties": {
+        "body_html": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "headings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.EditorialDetailLink"
+          },
+          "type": "array"
+        },
+        "modified_at": {
+          "type": "string"
+        },
+        "paragraphs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "path": {
+          "example": "/guide/all-brad-pitt-movies-ranked-by-tomatometer/",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "type": "boolean"
+        },
+        "published_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "title": {
+          "example": "Brad Pitt Movies Ranked by Tomatometer",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "article",
+            "gallery",
+            "guide",
+            "otg-article",
+            "prev"
+          ],
+          "example": "guide",
+          "type": "string"
+        },
+        "video_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialSearchResponse": {
+      "properties": {
+        "fetched_at": {
+          "example": "2026-09-26T10:00:00Z",
+          "type": "string"
+        },
+        "has_next_page": {
+          "example": true,
+          "type": "boolean"
+        },
+        "limit": {
+          "example": 10,
+          "type": "integer"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "public_page_derived": {
+          "example": true,
+          "type": "boolean"
+        },
+        "query": {
+          "example": "horror",
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.EditorialSearchResult"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "example": "https://editorial.rottentomatoes.com/wp-json/wp/v2/search?page=1&per_page=10&search=horror",
+          "type": "string"
+        },
+        "total": {
+          "example": 5110,
+          "type": "integer"
+        },
+        "total_pages": {
+          "example": 511,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialSearchResult": {
+      "properties": {
+        "id": {
+          "example": 282182,
+          "type": "integer"
+        },
+        "subtype": {
+          "example": "guide",
+          "type": "string"
+        },
+        "title": {
+          "example": "Best New Horror Movies of 2026",
+          "type": "string"
+        },
+        "type": {
+          "example": "post",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://editorial.rottentomatoes.com/guide/best-new-horror-movies-2026/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialSectionItem": {
+      "properties": {
+        "image_url": {
+          "example": "https://editorial.rottentomatoes.com/wp-content/uploads/2026/04/poster.png?w=300",
+          "type": "string"
+        },
+        "published_at": {
+          "example": "September 25, 2026",
+          "type": "string"
+        },
+        "title": {
+          "example": "Robert Pattinson Movies Ranked by Tomatometer",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://editorial.rottentomatoes.com/guide/robert-pattinson/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialSectionResponse": {
+      "properties": {
+        "fetched_at": {
+          "example": "2026-09-26T10:00:00Z",
+          "type": "string"
+        },
+        "has_next_page": {
+          "example": true,
+          "type": "boolean"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "path": {
+          "example": "/countdown/",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "example": true,
+          "type": "boolean"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.EditorialSectionItem"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "example": "https://editorial.rottentomatoes.com/countdown/",
+          "type": "string"
+        },
+        "title": {
+          "example": "Countdown",
+          "type": "string"
+        },
+        "total_pages": {
+          "example": 40,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialTaxonomiesResponse": {
+      "properties": {
+        "public_page_derived": {
+          "example": true,
+          "type": "boolean"
+        },
+        "source_url": {
+          "example": "https://editorial.rottentomatoes.com/wp-json/wp/v2/taxonomies",
+          "type": "string"
+        },
+        "taxonomies": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.EditorialTaxonomy"
+          },
+          "type": "array"
+        },
+        "verified_at": {
+          "example": "2026-09-26",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialTaxonomy": {
+      "properties": {
+        "hierarchical": {
+          "example": false,
+          "type": "boolean"
+        },
+        "label": {
+          "example": "Related Movie Ids",
+          "type": "string"
+        },
+        "types": {
+          "example": [
+            "article",
+            "guide",
+            "gallery"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "value": {
+          "enum": [
+            "categories",
+            "tags",
+            "related-movie-id",
+            "related-tv-season-id",
+            "related-tv-series-id",
+            "related-tv-episode-id",
+            "related-celebrity-id",
+            "publication",
+            "franchise",
+            "coauthors"
+          ],
+          "example": "related-movie-id",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialTerm": {
+      "properties": {
+        "count": {
+          "example": 3072,
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "example": 10732,
+          "type": "integer"
+        },
+        "link": {
+          "example": "https://editorial.rottentomatoes.com/author/cap-rt-staff/",
+          "type": "string"
+        },
+        "name": {
+          "example": "RT Staff",
+          "type": "string"
+        },
+        "parent": {
+          "example": 0,
+          "type": "integer"
+        },
+        "slug": {
+          "example": "cap-rt-staff",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EditorialTermsResponse": {
+      "properties": {
+        "fetched_at": {
+          "example": "2026-09-26T10:00:00Z",
+          "type": "string"
+        },
+        "has_next_page": {
+          "example": true,
+          "type": "boolean"
+        },
+        "limit": {
+          "example": 20,
+          "type": "integer"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "public_page_derived": {
+          "example": true,
+          "type": "boolean"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.EditorialTerm"
+          },
+          "type": "array"
+        },
+        "search": {
+          "example": "RT Staff",
+          "type": "string"
+        },
+        "source_url": {
+          "example": "https://editorial.rottentomatoes.com/wp-json/wp/v2/coauthors?page=1&per_page=20",
+          "type": "string"
+        },
+        "taxonomy": {
+          "enum": [
+            "categories",
+            "tags",
+            "related-movie-id",
+            "related-tv-season-id",
+            "related-tv-series-id",
+            "related-tv-episode-id",
+            "related-celebrity-id",
+            "publication",
+            "franchise",
+            "coauthors"
+          ],
+          "example": "coauthors",
+          "type": "string"
+        },
+        "total": {
+          "example": 927,
+          "type": "integer"
+        },
+        "total_pages": {
+          "example": 47,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EpisodeResponse": {
+      "properties": {
+        "air_date": {
+          "description": "Date the episode first aired, such as `2008-01-20`.",
+          "example": "2008-01-20",
+          "type": "string"
+        },
+        "audience_score": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Popcornmeter audience score of the episode."
+        },
+        "cast": {
+          "description": "People in the cast of the episode.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Person"
+          },
+          "type": "array"
+        },
+        "critics_score": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Tomatometer critics score of the episode."
+        },
+        "description": {
+          "description": "Short synopsis of the episode.",
+          "type": "string"
+        },
+        "directors": {
+          "description": "Directors of the episode.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Person"
+          },
+          "type": "array"
+        },
+        "ems_id": {
+          "description": "Rotten Tomatoes' own unique id of the episode.",
+          "example": "ccda9549-4dcb-3147-9a2b-1106dcf852f7",
+          "type": "string"
+        },
+        "episode_number": {
+          "description": "Episode number within its season.",
+          "example": 1,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "genres": {
+          "description": "Genres of the episode.",
+          "example": [
+            "Crime"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image_url": {
+          "description": "URL of the episode image.",
+          "type": "string"
+        },
+        "lifecycle": {
+          "description": "Airing status, such as `NOT_AIRING`.",
+          "example": "NOT_AIRING",
+          "type": "string"
+        },
+        "media_type": {
+          "description": "Kind of title, such as `TvEpisode`.",
+          "example": "TvEpisode",
+          "type": "string"
+        },
+        "parent_season": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.SeasonSummary"
+            }
+          ],
+          "description": "Season the episode belongs to."
+        },
+        "parent_series": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.SeriesSummary"
+            }
+          ],
+          "description": "Series the episode belongs to."
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the episode page, such as `/tv/breaking_bad/s01/e01`.",
+          "example": "/tv/breaking_bad/s01/e01",
+          "type": "string"
+        },
+        "producers": {
+          "description": "Producers of the episode.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Person"
+          },
+          "type": "array"
+        },
+        "public_page_derived": {
+          "description": "Always `true`: the data comes from publicly visible Rotten Tomatoes pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "season_number": {
+          "description": "Number of the season the episode belongs to.",
+          "example": 1,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.rottentomatoes.com/tv/breaking_bad/s01/e01",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the episode, as Rotten Tomatoes shows it.",
+          "example": "Pilot",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the episode.",
+          "example": "https://www.rottentomatoes.com/tv/breaking_bad/s01/e01",
+          "type": "string"
+        },
+        "video": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.EpisodeVideo"
+            }
+          ],
+          "description": "Video clip shown on the episode page."
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.EpisodeVideo": {
+      "properties": {
+        "description": {
+          "description": "Description of the video.",
+          "type": "string"
+        },
+        "duration": {
+          "description": "Length of the video as text, such as `2:32`.",
+          "example": "2:32",
+          "type": "string"
+        },
+        "thumbnail": {
+          "description": "URL of the video thumbnail image.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the video.",
+          "example": "Breaking Bad: Official Clip - Walter Wants to Cook",
+          "type": "string"
+        },
+        "upload_date": {
+          "description": "Date and time the video was uploaded, such as `2024-07-11T19:23:03`.",
+          "example": "2024-07-11T19:23:03",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the video.",
+          "example": "https://www.rottentomatoes.com/tv/breaking_bad/s01/e01/videos/JR3ymbH1dpLb",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.MovieCallToAction": {
+      "properties": {
+        "button_text": {
+          "description": "Button label, such as `Buy Tickets`.",
+          "type": "string"
+        },
+        "lifecycle_date": {
+          "description": "Lifecycle date behind the action, such as `2026-10-23`.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Provider the action goes to.",
+          "type": "string"
+        },
+        "window_text": {
+          "description": "Supporting text, such as `Now in Theaters`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.MovieLifecycle": {
+      "properties": {
+        "date": {
+          "description": "Date the stage began, such as `2026-10-23`.",
+          "type": "string"
+        },
+        "lifecycle": {
+          "description": "Lifecycle stage, such as `IN_THEATERS` or `AT_HOME`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.MovieRelease": {
+      "properties": {
+        "country": {
+          "description": "Country of the release, such as `USA`.",
+          "type": "string"
+        },
+        "date": {
+          "description": "Release date, such as `2026-10-23`.",
+          "type": "string"
+        },
+        "distributors": {
+          "description": "Distributors of the release.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Release type, such as `WIDE` or `LIMITED`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.MovieResponse": {
+      "properties": {
+        "audience_reviews": {
+          "description": "Sample of audience reviews shown on the movie page.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Review"
+          },
+          "type": "array"
+        },
+        "audience_score": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Popcornmeter audience score of the movie."
+        },
+        "cast": {
+          "description": "People in the cast of the movie.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Person"
+          },
+          "type": "array"
+        },
+        "content_rating": {
+          "description": "Content rating of the movie, such as `PG-13`.",
+          "example": "PG-13",
+          "type": "string"
+        },
+        "critics_score": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Tomatometer critics score of the movie."
+        },
+        "description": {
+          "description": "Short synopsis of the movie.",
+          "type": "string"
+        },
+        "directors": {
+          "description": "Directors of the movie.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Person"
+          },
+          "type": "array"
+        },
+        "ems_id": {
+          "description": "Rotten Tomatoes' own unique id of the movie.",
+          "example": "afbf1c81-1bfe-3996-9cbc-2e1be23d1f61",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "genres": {
+          "description": "Genres of the movie.",
+          "example": [
+            "Sci-Fi"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image_url": {
+          "description": "URL of the poster image.",
+          "type": "string"
+        },
+        "media_type": {
+          "description": "Kind of title, such as `Movie`.",
+          "example": "Movie",
+          "type": "string"
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the movie page, such as `/m/inception`.",
+          "example": "/m/inception",
+          "type": "string"
+        },
+        "producers": {
+          "description": "Producers of the movie.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Person"
+          },
+          "type": "array"
+        },
+        "public_page_derived": {
+          "description": "Always `true`: the data comes from publicly visible Rotten Tomatoes pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "release_date": {
+          "description": "Release date of the movie, such as `2010-07-16`.",
+          "example": "2010-07-16",
+          "type": "string"
+        },
+        "reviews_url": {
+          "description": "URL of the Rotten Tomatoes page with the audience reviews of the movie.",
+          "example": "https://www.rottentomatoes.com/m/inception/reviews/all-audience",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.rottentomatoes.com/m/inception",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the movie, as Rotten Tomatoes shows it.",
+          "example": "Inception",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the movie.",
+          "example": "https://www.rottentomatoes.com/m/inception",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.MovieReview": {
+      "properties": {
+        "created_at": {
+          "example": "2024-04-11T23:40:16.000Z",
+          "type": "string"
+        },
+        "critic_url": {
+          "example": "https://www.rottentomatoes.com/critic/danilo-castro",
+          "type": "string"
+        },
+        "critic_vanity": {
+          "description": "Upstream critic vanity path, the last segment of critic_url.",
+          "example": "danilo-castro",
+          "type": "string"
+        },
+        "display_name": {
+          "example": "Danilo Castro",
+          "type": "string"
+        },
+        "encrypted_critic_id": {
+          "description": "Upstream encrypted critic identifier.",
+          "type": "string"
+        },
+        "encrypted_publication_id": {
+          "description": "Upstream encrypted publication identifier.",
+          "type": "string"
+        },
+        "has_profanity": {
+          "example": false,
+          "type": "boolean"
+        },
+        "has_spoilers": {
+          "example": false,
+          "type": "boolean"
+        },
+        "id": {
+          "example": "102903742",
+          "type": "string"
+        },
+        "language": {
+          "description": "Language the review was written in, such as `English`.",
+          "example": "English",
+          "type": "string"
+        },
+        "media": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.ReviewMedia"
+            }
+          ],
+          "description": "Title the review is about. Present on critic-feed responses (a critic\nreviews many titles) and omitted elsewhere."
+        },
+        "original_score": {
+          "example": "9/10",
+          "type": "string"
+        },
+        "publication": {
+          "example": "Next Best Picture",
+          "type": "string"
+        },
+        "publication_approved": {
+          "example": true,
+          "type": "boolean"
+        },
+        "publication_id": {
+          "description": "Upstream publication identifier.",
+          "type": "string"
+        },
+        "publication_review_url": {
+          "example": "https://nextbestpicture.com/inception/",
+          "type": "string"
+        },
+        "rating": {
+          "example": 4.5,
+          "type": "number"
+        },
+        "rating_label": {
+          "example": "STAR_4_5",
+          "type": "string"
+        },
+        "review": {
+          "type": "string"
+        },
+        "scheduled_at": {
+          "description": "Upstream scheduling time of the review, when provided.",
+          "example": "2026-10-21T19:11:02.000Z",
+          "type": "string"
+        },
+        "score_sentiment": {
+          "example": "POSITIVE",
+          "type": "string"
+        },
+        "status": {
+          "description": "Upstream review status, such as `ACTIVE`.",
+          "example": "ACTIVE",
+          "type": "string"
+        },
+        "super_reviewer": {
+          "example": false,
+          "type": "boolean"
+        },
+        "tomatometer_approved": {
+          "example": true,
+          "type": "boolean"
+        },
+        "top_critic": {
+          "example": false,
+          "type": "boolean"
+        },
+        "top_publication": {
+          "example": false,
+          "type": "boolean"
+        },
+        "top_review": {
+          "example": false,
+          "type": "boolean"
+        },
+        "type": {
+          "example": "critic",
+          "type": "string"
+        },
+        "updated_at": {
+          "description": "Time the review was last edited upstream, when it differs from created_at.",
+          "example": "2026-10-28T22:40:02.000Z",
+          "type": "string"
+        },
+        "verified": {
+          "example": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.MovieScoreSet": {
+      "properties": {
+        "audience_all": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Every audience rating."
+        },
+        "audience_verified": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Verified ticket holders only."
+        },
+        "critics_all": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "All critics."
+        },
+        "critics_top": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Top critics only."
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.MovieVideo": {
+      "properties": {
+        "description": {
+          "description": "Video description, when provided.",
+          "type": "string"
+        },
+        "duration": {
+          "description": "Display duration, such as `1:41`.",
+          "example": "1:41",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "description": "Duration in seconds.",
+          "example": "101.101",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "Square image URL.",
+          "type": "string"
+        },
+        "is_default": {
+          "description": "Whether Rotten Tomatoes marks it as the default video.",
+          "example": false,
+          "type": "boolean"
+        },
+        "is_red_band": {
+          "description": "Whether the trailer is red-band.",
+          "example": false,
+          "type": "boolean"
+        },
+        "media_id": {
+          "description": "MPX media id, as Rotten Tomatoes also labels it.",
+          "example": "2515201603871",
+          "type": "string"
+        },
+        "mpx_id": {
+          "description": "MPX media id behind the video.",
+          "example": "2515201603871",
+          "type": "string"
+        },
+        "playable_file_url": {
+          "description": "Playable stream/playlist URL.",
+          "type": "string"
+        },
+        "public_id": {
+          "description": "Rotten Tomatoes public id of the video.",
+          "example": "0gzlStnzLm8R",
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "description": "Thumbnail image URL.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Video title, such as `Clayface: Final Trailer`.",
+          "example": "Clayface: Final Trailer",
+          "type": "string"
+        },
+        "type": {
+          "description": "Stream container type reported by Rotten Tomatoes, such as `hls`.",
+          "example": "hls",
+          "type": "string"
+        },
+        "video_page_url": {
+          "description": "Rotten Tomatoes page URL of the video.",
+          "example": "https://www.rottentomatoes.com/m/clayface/videos/0gzlStnzLm8R",
+          "type": "string"
+        },
+        "video_type": {
+          "description": "Kind of video, such as `TRAILER` or `OTHER`.",
+          "example": "TRAILER",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.MovieVideosResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "UTC time, to the second, when the data was fetched.",
+          "example": "2026-10-29T09:00:00Z",
+          "type": "string"
+        },
+        "movie": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.ReviewMovieSummary"
+            }
+          ],
+          "description": "Title the videos belong to."
+        },
+        "source_url": {
+          "description": "Rotten Tomatoes page the video reference was read from.",
+          "example": "https://www.rottentomatoes.com/m/clayface",
+          "type": "string"
+        },
+        "videos": {
+          "description": "Videos Rotten Tomatoes lists for the title, primary video first.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.MovieVideo"
+          },
+          "type": "array"
+        },
+        "videos_api_url": {
+          "description": "Open JSON endpoint the videos were read from.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.Person": {
+      "properties": {
+        "image_url": {
+          "description": "URL of the person's photo.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the person.",
+          "example": "Christopher Nolan",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the person.",
+          "example": "https://www.rottentomatoes.com/celebrity/christopher_nolan",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.PersonCredit": {
+      "properties": {
+        "audience_score": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Popcornmeter audience score of the title."
+        },
+        "credits": {
+          "description": "Roles the person had on the title, such as `Director, Screenwriter, Producer`.",
+          "example": "Director, Screenwriter, Producer",
+          "type": "string"
+        },
+        "critics_score": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Tomatometer critics score of the title."
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the title page, such as `/m/oppenheimer_2023`.",
+          "example": "/m/oppenheimer_2023",
+          "type": "string"
+        },
+        "position": {
+          "description": "Position of the credit in the filmography list, starting at 1.",
+          "example": 1,
+          "type": "integer"
+        },
+        "poster_url": {
+          "description": "URL of the title's poster image.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Name of the title, as Rotten Tomatoes shows it.",
+          "example": "Oppenheimer",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the title.",
+          "example": "https://www.rottentomatoes.com/m/oppenheimer_2023",
+          "type": "string"
+        },
+        "years_featured": {
+          "description": "Year or years shown for the title in the filmography.",
+          "example": "2023",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.PersonRatedTitle": {
+      "properties": {
+        "path": {
+          "description": "Rotten Tomatoes path of the title page, such as `/m/the_dark_knight`.",
+          "example": "/m/the_dark_knight",
+          "type": "string"
+        },
+        "score": {
+          "description": "Critics score of the title, as a percentage.",
+          "example": 94,
+          "type": "integer"
+        },
+        "title": {
+          "description": "Name of the title, as Rotten Tomatoes shows it.",
+          "example": "The Dark Knight",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the title.",
+          "example": "https://www.rottentomatoes.com/m/the_dark_knight",
+          "type": "string"
+        },
+        "year": {
+          "description": "Release year of the title.",
+          "example": "2008",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.PersonResponse": {
+      "properties": {
+        "birth_date": {
+          "description": "Date of birth, such as `1970-07-30`.",
+          "example": "1970-07-30",
+          "type": "string"
+        },
+        "birthplace": {
+          "description": "Place of birth, such as `London, England, UK`.",
+          "example": "London, England, UK",
+          "type": "string"
+        },
+        "description": {
+          "description": "Biography text of the person.",
+          "type": "string"
+        },
+        "ems_id": {
+          "description": "Rotten Tomatoes' own unique id of the person.",
+          "example": "a015d515-713e-38e3-abbe-cf0cdaa519b0",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "filmography": {
+          "description": "Titles the person has credits on, one entry per title.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.PersonCredit"
+          },
+          "type": "array"
+        },
+        "filmography_api_url": {
+          "description": "URL of the Rotten Tomatoes filmography list for this person.",
+          "example": "https://www.rottentomatoes.com/cnapi/modules/filmography/a015d515-713e-38e3-abbe-cf0cdaa519b0/movie/newest",
+          "type": "string"
+        },
+        "highest_rated": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.PersonRatedTitle"
+            }
+          ],
+          "description": "Highest-rated title of the person, with its score."
+        },
+        "image_url": {
+          "description": "URL of the person's photo.",
+          "type": "string"
+        },
+        "lowest_rated": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.PersonRatedTitle"
+            }
+          ],
+          "description": "Lowest-rated title of the person, with its score."
+        },
+        "name": {
+          "description": "Name of the person.",
+          "example": "Christopher Nolan",
+          "type": "string"
+        },
+        "page_info": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.ReviewPageInfo"
+            }
+          ],
+          "description": "Paging information for the filmography."
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the person page, such as `/celebrity/christopher_nolan`.",
+          "example": "/celebrity/christopher_nolan",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "description": "Always `true`: the data comes from publicly visible Rotten Tomatoes pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.rottentomatoes.com/celebrity/christopher_nolan",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the person.",
+          "example": "https://www.rottentomatoes.com/celebrity/christopher_nolan",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.Publication": {
+      "properties": {
+        "critic_count": {
+          "description": "Number of critics who write for the publication.",
+          "type": "integer"
+        },
+        "critics": {
+          "description": "Critics who write for the publication, when known.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.PublicationCritic"
+          },
+          "type": "array"
+        },
+        "editorial_url": {
+          "description": "Editorial page of the publication, when it has one.",
+          "type": "string"
+        },
+        "encrypted_id": {
+          "description": "Encrypted publication identifier, the one the review endpoints return.",
+          "type": "string"
+        },
+        "followers_count": {
+          "description": "Number of followers the publication has.",
+          "type": "integer"
+        },
+        "image_url": {
+          "description": "URL of the publication's image.",
+          "type": "string"
+        },
+        "is_top_publication": {
+          "description": "Whether Rotten Tomatoes ranks this as a top publication.",
+          "example": true,
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Display name of the publication.",
+          "example": "Empire Magazine",
+          "type": "string"
+        },
+        "review_count": {
+          "description": "Number of reviews the publication has contributed.",
+          "type": "integer"
+        },
+        "tomatometer_approved": {
+          "description": "Whether the publication is Tomatometer approved.",
+          "example": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.PublicationCritic": {
+      "properties": {
+        "display_name": {
+          "description": "Display name of the critic.",
+          "type": "string"
+        },
+        "encrypted_critic_id": {
+          "description": "Encrypted critic identifier, the one the critic endpoints accept.",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the critic's image.",
+          "type": "string"
+        },
+        "initials": {
+          "description": "Initials of the critic, as the app shows them.",
+          "type": "string"
+        },
+        "is_top_critic": {
+          "description": "Whether Rotten Tomatoes ranks this critic as a top critic.",
+          "example": true,
+          "type": "boolean"
+        },
+        "rotten_tomatoes_url": {
+          "description": "Rotten Tomatoes critic page URL.",
+          "type": "string"
+        },
+        "tomatometer_approved": {
+          "description": "Whether the critic is Tomatometer approved.",
+          "example": true,
+          "type": "boolean"
+        },
+        "vanity": {
+          "description": "Vanity slug of the critic's page.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.PublicationResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "UTC time, to the second, when the data was fetched.",
+          "example": "2026-10-30T00:12:00Z",
+          "type": "string"
+        },
+        "publication": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Publication"
+            }
+          ],
+          "description": "The publication and the critics who write for it."
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.Review": {
+      "properties": {
+        "display_date": {
+          "description": "Date the review was posted, as shown on the page, such as `Mar 19`.",
+          "example": "Mar 19",
+          "type": "string"
+        },
+        "display_name": {
+          "description": "Display name of the reviewer.",
+          "example": "Rylee",
+          "type": "string"
+        },
+        "fandango_review": {
+          "description": "Whether Rotten Tomatoes flags the review as a Fandango review.",
+          "example": true,
+          "type": "boolean"
+        },
+        "rating": {
+          "description": "Star rating the reviewer gave, such as `5`.",
+          "example": 5,
+          "type": "number"
+        },
+        "rating_id": {
+          "description": "Unique id of the rating.",
+          "example": "e0812d98-c1d5-467d-ae35-c19cdd575f90",
+          "type": "string"
+        },
+        "rating_range": {
+          "description": "Rating text as shown on the page, such as `Rated 5/5 Stars`.",
+          "example": "Rated 5/5 Stars",
+          "type": "string"
+        },
+        "review": {
+          "description": "Text of the review.",
+          "type": "string"
+        },
+        "verified": {
+          "description": "Whether the review is marked as verified.",
+          "example": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.ReviewMedia": {
+      "properties": {
+        "path": {
+          "description": "Rotten Tomatoes path of the reviewed title.",
+          "example": "/m/inception",
+          "type": "string"
+        },
+        "poster_url": {
+          "description": "Poster image URL of the reviewed title.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the reviewed movie or TV series.",
+          "example": "Inception",
+          "type": "string"
+        },
+        "url": {
+          "description": "Absolute Rotten Tomatoes URL of the reviewed title.",
+          "example": "https://www.rottentomatoes.com/m/inception",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.ReviewMovieSummary": {
+      "properties": {
+        "ems_id": {
+          "example": "afbf1c81-1bfe-3996-9cbc-2e1be23d1f61",
+          "type": "string"
+        },
+        "media_type": {
+          "example": "Movie",
+          "type": "string"
+        },
+        "path": {
+          "example": "/m/inception",
+          "type": "string"
+        },
+        "title": {
+          "example": "Inception",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.rottentomatoes.com/m/inception",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.ReviewPageInfo": {
+      "properties": {
+        "end_cursor": {
+          "description": "Cursor of the last item on this page. Pass it as `after` to get the next page.",
+          "example": "Mjk=",
+          "type": "string"
+        },
+        "has_next_page": {
+          "description": "Whether more items follow this page.",
+          "example": true,
+          "type": "boolean"
+        },
+        "has_previous_page": {
+          "description": "Whether items precede this page.",
+          "example": true,
+          "type": "boolean"
+        },
+        "start_cursor": {
+          "description": "Cursor of the first item on this page.",
+          "example": "MA==",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.ReviewsRenderInfo": {
+      "properties": {
+        "load_more_clicks": {
+          "description": "\"Load More\" steps needed to reach the requested page.",
+          "example": 0,
+          "type": "integer"
+        },
+        "pages_fetched": {
+          "description": "Number of distinct review pages that were loaded.",
+          "example": 1,
+          "type": "integer"
+        },
+        "total_ms": {
+          "description": "Total wall time the render took, in milliseconds.",
+          "example": 18432,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.ReviewsResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "UTC time, to the second, when the Rotten Tomatoes page behind this response was fetched. A cached response keeps its original time.",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "limit": {
+          "example": 10,
+          "type": "integer"
+        },
+        "movie": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.ReviewMovieSummary"
+            }
+          ],
+          "description": "Movie summary, for movie feeds only. Kept for existing callers; prefer\nsubject for new integrations."
+        },
+        "page_info": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.ReviewPageInfo"
+            }
+          ],
+          "description": "Whether more reviews follow this page, and the cursor to request them."
+        },
+        "public_page_derived": {
+          "description": "True when the reviews came from the public page's embedded sample rather\nthan from the gated critic-review feed.",
+          "example": true,
+          "type": "boolean"
+        },
+        "render": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.ReviewsRenderInfo"
+            }
+          ],
+          "description": "Browser render audit facts. Present only for `browser_render`."
+        },
+        "render_error": {
+          "description": "Why a browser render that was attempted did not produce the response, when\na public-page sample was served instead.",
+          "type": "string"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.MovieReview"
+          },
+          "type": "array"
+        },
+        "reviews_api_url": {
+          "example": "https://www.rottentomatoes.com/napi/rtcf/v1/movies/afbf1c81-1bfe-3996-9cbc-2e1be23d1f61/reviews?type=critic&pageCount=10",
+          "type": "string"
+        },
+        "source_url": {
+          "example": "https://www.rottentomatoes.com/m/inception/reviews/all-critics",
+          "type": "string"
+        },
+        "subject": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.ReviewsSubject"
+            }
+          ],
+          "description": "Subject of the feed: a movie, TV season, TV episode or critic."
+        },
+        "transport": {
+          "description": "How the reviews were read. `feed_api` is the review feed's own JSON API,\nwhich is newest-first, carries review ids and ISO timestamps and is not\nbounded by the page's click depth. `browser_render` is the same feed read\nfrom the review page's own requests in a real browser. `public_page` is the\nembedded sample on the public movie page.",
+          "enum": [
+            "feed_api",
+            "browser_render",
+            "public_page"
+          ],
+          "example": "feed_api",
+          "type": "string"
+        },
+        "type": {
+          "example": "critics",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.ReviewsSubject": {
+      "properties": {
+        "ems_id": {
+          "description": "Rotten Tomatoes' own unique id of the subject, when it has one.",
+          "example": "71374db9-1350-30fa-b30a-d3f623bbdfc4",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind of subject: `movie`, `season`, `episode`, `critic` or `publication`.",
+          "enum": [
+            "movie",
+            "season",
+            "episode",
+            "critic",
+            "publication"
+          ],
+          "example": "season",
+          "type": "string"
+        },
+        "media_type": {
+          "description": "Kind of title, such as `TvSeason`.",
+          "example": "TvSeason",
+          "type": "string"
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the subject.",
+          "example": "/tv/breaking_bad/s01",
+          "type": "string"
+        },
+        "title": {
+          "description": "Display title of the subject, when known.",
+          "example": "Breaking Bad: Season 1",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the subject.",
+          "example": "https://www.rottentomatoes.com/tv/breaking_bad/s01",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.Score": {
+      "properties": {
+        "average_rating": {
+          "description": "Average rating as shown on the scorecard, such as `8.40`.",
+          "example": "8.40",
+          "type": "string"
+        },
+        "banded_rating_count": {
+          "description": "Approximate number of ratings as shown on the page, such as `250,000+ Ratings`.",
+          "example": "250,000+ Ratings",
+          "type": "string"
+        },
+        "certified": {
+          "description": "Whether Rotten Tomatoes marks the score as certified.",
+          "example": true,
+          "type": "boolean"
+        },
+        "liked_count": {
+          "description": "Number of ratings that liked the title.",
+          "example": 314,
+          "type": "integer"
+        },
+        "not_liked_count": {
+          "description": "Number of ratings that did not like the title.",
+          "example": 49,
+          "type": "integer"
+        },
+        "rating_count": {
+          "description": "Number of ratings behind the score.",
+          "example": 363,
+          "type": "integer"
+        },
+        "review_count": {
+          "description": "Number of reviews behind the score.",
+          "example": 363,
+          "type": "integer"
+        },
+        "reviews_page_url": {
+          "description": "URL of the Rotten Tomatoes page that lists the reviews behind this score.",
+          "example": "https://www.rottentomatoes.com/m/inception/reviews",
+          "type": "string"
+        },
+        "score": {
+          "description": "Score as a whole-number percentage.",
+          "example": 87,
+          "type": "integer"
+        },
+        "score_percent": {
+          "description": "Score as text with a percent sign, such as `87%`.",
+          "example": "87%",
+          "type": "string"
+        },
+        "score_type": {
+          "description": "Audience group the score covers, such as `ALL` or `VERIFIED`.",
+          "example": "ALL",
+          "type": "string"
+        },
+        "sentiment": {
+          "description": "Overall sentiment of the score, such as `POSITIVE`.",
+          "example": "POSITIVE",
+          "type": "string"
+        },
+        "title": {
+          "description": "Name of the score, such as `Tomatometer` or `Popcornmeter`.",
+          "example": "Tomatometer",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.SearchMovie": {
+      "properties": {
+        "cast": {
+          "description": "Names of the leading cast, separated by commas.",
+          "example": "Leonardo DiCaprio,Joseph Gordon-Levitt,Elliot Page",
+          "type": "string"
+        },
+        "certified_fresh": {
+          "description": "Whether the title is Certified Fresh.",
+          "example": true,
+          "type": "boolean"
+        },
+        "end_year": {
+          "description": "Last year of the title's run, as shown on the search row.",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the poster image.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the title page, such as `/m/inception`.",
+          "example": "/m/inception",
+          "type": "string"
+        },
+        "release_year": {
+          "description": "Release year of the title, such as `2010`.",
+          "example": "2010",
+          "type": "string"
+        },
+        "start_year": {
+          "description": "First year of the title's run, as shown on the search row.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title name as shown on the search row.",
+          "example": "Inception",
+          "type": "string"
+        },
+        "tomatometer_score": {
+          "description": "Tomatometer critics score, as a percentage.",
+          "example": 87,
+          "type": "integer"
+        },
+        "tomatometer_sentiment": {
+          "description": "Tomatometer sentiment, such as `POSITIVE`.",
+          "example": "POSITIVE",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the title.",
+          "example": "https://www.rottentomatoes.com/m/inception",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.SearchResponse": {
+      "properties": {
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of results requested.",
+          "example": 10,
+          "type": "integer"
+        },
+        "query": {
+          "description": "Query that was run.",
+          "example": "inception",
+          "type": "string"
+        },
+        "results": {
+          "description": "Titles matching the query.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.SearchMovie"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.rottentomatoes.com/search?search=inception",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.SeasonEpisode": {
+      "properties": {
+        "air_date": {
+          "description": "Date the episode first aired, such as `2008-01-20`.",
+          "example": "2008-01-20",
+          "type": "string"
+        },
+        "description": {
+          "description": "Short synopsis of the episode.",
+          "type": "string"
+        },
+        "episode_number": {
+          "description": "Episode number within the season.",
+          "example": "1",
+          "type": "string"
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the episode page, such as `/tv/breaking_bad/s01/e01`.",
+          "example": "/tv/breaking_bad/s01/e01",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the episode, as Rotten Tomatoes shows it.",
+          "example": "Pilot",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the episode.",
+          "example": "https://www.rottentomatoes.com/tv/breaking_bad/s01/e01",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.SeasonResponse": {
+      "properties": {
+        "audience_score": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Popcornmeter audience score of the season."
+        },
+        "cast": {
+          "description": "People in the cast of the season.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Person"
+          },
+          "type": "array"
+        },
+        "critics_score": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Tomatometer critics score of the season."
+        },
+        "description": {
+          "description": "Short synopsis of the season.",
+          "type": "string"
+        },
+        "directors": {
+          "description": "Directors of the season.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Person"
+          },
+          "type": "array"
+        },
+        "ems_id": {
+          "description": "Rotten Tomatoes' own unique id of the season.",
+          "example": "71374db9-1350-30fa-b30a-d3f623bbdfc4",
+          "type": "string"
+        },
+        "episode_count": {
+          "description": "Number of episodes in the season.",
+          "example": 7,
+          "type": "integer"
+        },
+        "episodes": {
+          "description": "Episodes of the season.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.SeasonEpisode"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "genres": {
+          "description": "Genres of the season.",
+          "example": [
+            "Crime"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image_url": {
+          "description": "URL of the season image.",
+          "type": "string"
+        },
+        "lifecycle": {
+          "description": "Airing status, such as `NOT_AIRING`.",
+          "example": "NOT_AIRING",
+          "type": "string"
+        },
+        "media_type": {
+          "description": "Kind of title, such as `TvSeason`.",
+          "example": "TvSeason",
+          "type": "string"
+        },
+        "parent_series": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.SeriesSummary"
+            }
+          ],
+          "description": "Series the season belongs to."
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the season page, such as `/tv/breaking_bad/s01`.",
+          "example": "/tv/breaking_bad/s01",
+          "type": "string"
+        },
+        "producers": {
+          "description": "Producers of the season.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Person"
+          },
+          "type": "array"
+        },
+        "public_page_derived": {
+          "description": "Always `true`: the data comes from publicly visible Rotten Tomatoes pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "release_date": {
+          "description": "Date the season premiered, such as `2008-01-20`.",
+          "example": "2008-01-20",
+          "type": "string"
+        },
+        "season_number": {
+          "description": "Number of the season within the series.",
+          "example": 1,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.rottentomatoes.com/tv/breaking_bad/s01",
+          "type": "string"
+        },
+        "title": {
+          "description": "Season title, such as `Season 1`.",
+          "example": "Season 1",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the season.",
+          "example": "https://www.rottentomatoes.com/tv/breaking_bad/s01",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.SeasonSummary": {
+      "properties": {
+        "ems_id": {
+          "description": "Rotten Tomatoes' own unique id of the season.",
+          "example": "71374db9-1350-30fa-b30a-d3f623bbdfc4",
+          "type": "string"
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the season page, such as `/tv/breaking_bad/s01`.",
+          "example": "/tv/breaking_bad/s01",
+          "type": "string"
+        },
+        "season_number": {
+          "description": "Number of the season within the series.",
+          "example": 1,
+          "type": "integer"
+        },
+        "title": {
+          "description": "Season title, such as `Season 1`.",
+          "example": "Season 1",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the season.",
+          "example": "https://www.rottentomatoes.com/tv/breaking_bad/s01",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.SeriesResponse": {
+      "properties": {
+        "audience_score": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Popcornmeter audience score of the series."
+        },
+        "cast": {
+          "description": "People in the cast of the series.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Person"
+          },
+          "type": "array"
+        },
+        "content_rating": {
+          "description": "Content rating of the series, such as `TV-14`.",
+          "example": "TV-14",
+          "type": "string"
+        },
+        "critics_score": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/rottentomatoes.Score"
+            }
+          ],
+          "description": "Tomatometer critics score of the series."
+        },
+        "description": {
+          "description": "Short synopsis of the series.",
+          "type": "string"
+        },
+        "directors": {
+          "description": "Directors of the series.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Person"
+          },
+          "type": "array"
+        },
+        "ems_id": {
+          "description": "Rotten Tomatoes' own unique id of the series.",
+          "example": "6a74def4-dc62-319e-ae3d-360dcf360244",
+          "type": "string"
+        },
+        "end_date": {
+          "description": "Date the series ended, such as `2013-09-29`.",
+          "example": "2013-09-29",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:46:16Z",
+          "type": "string"
+        },
+        "genres": {
+          "description": "Genres of the series.",
+          "example": [
+            "Crime"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image_url": {
+          "description": "URL of the series image.",
+          "type": "string"
+        },
+        "lifecycle": {
+          "description": "Airing status of the series, such as `NOT_AIRING`.",
+          "example": "NOT_AIRING",
+          "type": "string"
+        },
+        "media_type": {
+          "description": "Kind of title, such as `TvSeries`.",
+          "example": "TvSeries",
+          "type": "string"
+        },
+        "number_of_seasons": {
+          "description": "Number of seasons of the series.",
+          "example": 5,
+          "type": "integer"
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the series page, such as `/tv/breaking_bad`.",
+          "example": "/tv/breaking_bad",
+          "type": "string"
+        },
+        "producers": {
+          "description": "Producers of the series.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Person"
+          },
+          "type": "array"
+        },
+        "public_page_derived": {
+          "description": "Always `true`: the data comes from publicly visible Rotten Tomatoes pages.",
+          "example": true,
+          "type": "boolean"
+        },
+        "seasons": {
+          "description": "Seasons of the series, each with a link to its page.",
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.TVSeason"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://www.rottentomatoes.com/tv/breaking_bad",
+          "type": "string"
+        },
+        "start_date": {
+          "description": "Date the series first aired, such as `2008-01-20`.",
+          "example": "2008-01-20",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the series, as Rotten Tomatoes shows it.",
+          "example": "Breaking Bad",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the series.",
+          "example": "https://www.rottentomatoes.com/tv/breaking_bad",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.SeriesSummary": {
+      "properties": {
+        "ems_id": {
+          "description": "Rotten Tomatoes' own unique id of the series.",
+          "example": "6a74def4-dc62-319e-ae3d-360dcf360244",
+          "type": "string"
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the series page, such as `/tv/breaking_bad`.",
+          "example": "/tv/breaking_bad",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the series, as Rotten Tomatoes shows it.",
+          "example": "Breaking Bad",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the series.",
+          "example": "https://www.rottentomatoes.com/tv/breaking_bad",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.Sitemap": {
+      "properties": {
+        "family": {
+          "example": "movie",
+          "type": "string"
+        },
+        "index": {
+          "example": 0,
+          "type": "integer"
+        },
+        "last_modified": {
+          "example": "2025-11-12",
+          "type": "string"
+        },
+        "name": {
+          "example": "movie_0",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.rottentomatoes.com/sitemaps/movie_0.xml",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.SitemapIndexResponse": {
+      "properties": {
+        "fetched_at": {
+          "example": "2026-09-26T10:00:00Z",
+          "type": "string"
+        },
+        "public_page_derived": {
+          "example": true,
+          "type": "boolean"
+        },
+        "sitemaps": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.Sitemap"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "example": "https://www.rottentomatoes.com/sitemaps/sitemap.xml",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.SitemapURL": {
+      "properties": {
+        "last_modified": {
+          "example": "2025-11-12",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.rottentomatoes.com/m/inception",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.SitemapURLResponse": {
+      "properties": {
+        "fetched_at": {
+          "example": "2026-09-26T10:00:00Z",
+          "type": "string"
+        },
+        "has_more": {
+          "example": true,
+          "type": "boolean"
+        },
+        "limit": {
+          "example": 100,
+          "type": "integer"
+        },
+        "name": {
+          "example": "movie_0",
+          "type": "string"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "public_page_derived": {
+          "example": true,
+          "type": "boolean"
+        },
+        "source_url": {
+          "example": "https://www.rottentomatoes.com/sitemaps/movie_0.xml",
+          "type": "string"
+        },
+        "total": {
+          "example": 16750,
+          "type": "integer"
+        },
+        "urls": {
+          "items": {
+            "$ref": "#/definitions/rottentomatoes.SitemapURL"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.TVSeason": {
+      "properties": {
+        "name": {
+          "description": "Season name, such as `Season 1`.",
+          "example": "Season 1",
+          "type": "string"
+        },
+        "path": {
+          "description": "Rotten Tomatoes path of the season page, such as `/tv/breaking_bad/s01`.",
+          "example": "/tv/breaking_bad/s01",
+          "type": "string"
+        },
+        "url": {
+          "description": "Rotten Tomatoes page URL of the season.",
+          "example": "https://www.rottentomatoes.com/tv/breaking_bad/s01",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.WatchOffer": {
+      "properties": {
+        "availability_date": {
+          "description": "Date the offer becomes available, such as `2026-12-07`.",
+          "type": "string"
+        },
+        "license": {
+          "description": "How the title is offered: `stream`, `rent`, `purchase`, `buy tickets` or\n`preorder`.",
+          "enum": [
+            "stream",
+            "rent",
+            "purchase",
+            "buy tickets",
+            "preorder"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "Provider name, such as `Fandango`.",
+          "type": "string"
+        },
+        "preorder": {
+          "description": "Whether the offer is a preorder.",
+          "type": "boolean"
+        },
+        "price": {
+          "description": "Price of the offer as the provider lists it, without a currency symbol.",
+          "type": "string"
+        },
+        "provider_id": {
+          "description": "Provider id when the upstream reports one.",
+          "type": "string"
+        },
+        "quality": {
+          "description": "Video quality of the offer, such as `UHD` or `HD`.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title as the offer lists it.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Public provider page for the offer.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.browseFiltersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.BrowseFiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.browseResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.BrowseResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.criticPublicationsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.CriticPublicationsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.criticResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.CriticResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.criticsAuthorsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.CriticsAuthorsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.editorialContentResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.EditorialContentResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.editorialContentTypesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.EditorialContentTypesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.editorialDetailResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.EditorialDetailResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.editorialSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.EditorialSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.editorialSectionResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.EditorialSectionResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.editorialTaxonomiesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.EditorialTaxonomiesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.editorialTermsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.EditorialTermsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.episodeResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.EpisodeResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.movieResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.MovieResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.movieVideosResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.MovieVideosResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.moviesBatchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.BatchMoviesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.personResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.PersonResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.publicationResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.PublicationResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.publicationReviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.ReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.reviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.ReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.seasonResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.SeasonResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.seriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.SeriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.sitemapIndexResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.SitemapIndexResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "rottentomatoes.sitemapURLResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/rottentomatoes.SitemapURLResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/rottentomatoes/browse/filters": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every filter and accepted value exposed by the selected live Rotten Tomatoes browse page. Call this before building filtered movie or TV browse requests; values differ by list and update with the site's menus.",
+        "operationId": "rottentomatoes-browse-filters",
+        "parameters": [
+          {
+            "description": "Browse list: movies_in_theaters, movies_at_home, movies_coming_soon, tv_series_browse",
+            "enum": [
+              "movies_in_theaters",
+              "movies_at_home",
+              "movies_coming_soon",
+              "tv_series_browse"
+            ],
+            "in": "query",
+            "name": "list",
+            "type": "string",
+            "x-example": "movies_in_theaters"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.browseFiltersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes browse filter discovery",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/browse/movies": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns movie rows from Rotten Tomatoes' browse listing. Use `/rottentomatoes/browse/filters` to discover current values for each list. Filters accept comma-separated values; pagination uses the opaque `after` cursor from the previous response.",
+        "operationId": "rottentomatoes-browse-movies",
+        "parameters": [
+          {
+            "description": "Movie browse list: movies_in_theaters, movies_at_home, movies_coming_soon",
+            "enum": [
+              "movies_in_theaters",
+              "movies_at_home",
+              "movies_coming_soon"
+            ],
+            "in": "query",
+            "name": "list",
+            "type": "string",
+            "x-example": "movies_in_theaters"
+          },
+          {
+            "description": "Sort value from the selected list's browse/filters response",
+            "enum": [
+              "popular",
+              "newest",
+              "top_box_office",
+              "a_z",
+              "critic_highest",
+              "critic_lowest",
+              "audience_highest",
+              "audience_lowest"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "popular"
+          },
+          {
+            "description": "Comma-separated genre values from browse/filters",
+            "enum": [
+              "action",
+              "adventure",
+              "animation",
+              "anime",
+              "biography",
+              "comedy",
+              "crime",
+              "documentary",
+              "drama",
+              "entertainment",
+              "faith_and_spirituality",
+              "fantasy",
+              "game_show",
+              "lgbtq",
+              "health_and_wellness",
+              "history",
+              "holiday",
+              "horror",
+              "house_and_garden",
+              "kids_and_family",
+              "music",
+              "musical",
+              "mystery_and_thriller",
+              "nature",
+              "news",
+              "reality",
+              "romance",
+              "sci_fi",
+              "short",
+              "soap",
+              "special_interest",
+              "sports",
+              "stand_up",
+              "talk_show",
+              "travel",
+              "variety",
+              "war",
+              "western"
+            ],
+            "in": "query",
+            "name": "genres",
+            "type": "string",
+            "x-example": "action,drama"
+          },
+          {
+            "description": "Comma-separated content ratings from browse/filters",
+            "enum": [
+              "g",
+              "pg",
+              "pg_13",
+              "r",
+              "nc_17",
+              "nr",
+              "ur"
+            ],
+            "in": "query",
+            "name": "ratings",
+            "type": "string",
+            "x-example": "pg_13"
+          },
+          {
+            "description": "Comma-separated Popcornmeter values from browse/filters",
+            "enum": [
+              "verified_hot",
+              "upright",
+              "spilled"
+            ],
+            "in": "query",
+            "name": "audience",
+            "type": "string",
+            "x-example": "upright"
+          },
+          {
+            "description": "Comma-separated Tomatometer values from browse/filters",
+            "enum": [
+              "certified_fresh",
+              "fresh",
+              "rotten"
+            ],
+            "in": "query",
+            "name": "critics",
+            "type": "string",
+            "x-example": "certified_fresh"
+          },
+          {
+            "description": "Comma-separated streaming/service values from browse/filters",
+            "enum": [
+              "theaters",
+              "fandango",
+              "apple-tv-plus",
+              "netflix",
+              "prime-video",
+              "disney-plus",
+              "max",
+              "peacock",
+              "hulu",
+              "paramount-plus",
+              "amc-plus",
+              "acorn-tv",
+              "apple-tv"
+            ],
+            "in": "query",
+            "name": "affiliates",
+            "type": "string",
+            "x-example": "netflix"
+          },
+          {
+            "description": "Opaque next-page cursor returned in data.page_info.end_cursor",
+            "in": "query",
+            "name": "after",
+            "type": "string",
+            "x-example": "Mjk="
+          },
+          {
+            "description": "Rows to return, default 30 (one full page), max 30. The cursor always moves past the whole 30-row page, so keep the default when paging",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 30
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.browseResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes movie discovery rows",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/browse/tv": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns TV series rows from Rotten Tomatoes' browse listing. Use `/rottentomatoes/browse/filters?list=tv_series_browse` to discover current filters; pagination uses the opaque `after` cursor from the previous response.",
+        "operationId": "rottentomatoes-browse-tv",
+        "parameters": [
+          {
+            "description": "TV browse list: tv_series_browse",
+            "enum": [
+              "tv_series_browse"
+            ],
+            "in": "query",
+            "name": "list",
+            "type": "string",
+            "x-example": "tv_series_browse"
+          },
+          {
+            "description": "Sort value from browse/filters",
+            "enum": [
+              "popular",
+              "newest",
+              "a_z",
+              "critic_highest",
+              "critic_lowest",
+              "audience_highest",
+              "audience_lowest"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "popular"
+          },
+          {
+            "description": "Comma-separated genre values from browse/filters",
+            "enum": [
+              "action",
+              "adventure",
+              "animation",
+              "anime",
+              "biography",
+              "comedy",
+              "crime",
+              "documentary",
+              "drama",
+              "entertainment",
+              "faith_and_spirituality",
+              "fantasy",
+              "game_show",
+              "lgbtq",
+              "health_and_wellness",
+              "history",
+              "holiday",
+              "horror",
+              "house_and_garden",
+              "kids_and_family",
+              "music",
+              "musical",
+              "mystery_and_thriller",
+              "nature",
+              "news",
+              "reality",
+              "romance",
+              "sci_fi",
+              "short",
+              "soap",
+              "special_interest",
+              "sports",
+              "stand_up",
+              "talk_show",
+              "travel",
+              "variety",
+              "war",
+              "western"
+            ],
+            "in": "query",
+            "name": "genres",
+            "type": "string",
+            "x-example": "action,drama"
+          },
+          {
+            "description": "Comma-separated content ratings from browse/filters",
+            "enum": [
+              "tvy",
+              "tvy7",
+              "tvg",
+              "tvpg",
+              "tv14",
+              "tvma"
+            ],
+            "in": "query",
+            "name": "ratings",
+            "type": "string",
+            "x-example": "tv14"
+          },
+          {
+            "description": "Comma-separated Popcornmeter values from browse/filters",
+            "enum": [
+              "upright",
+              "spilled"
+            ],
+            "in": "query",
+            "name": "audience",
+            "type": "string",
+            "x-example": "upright"
+          },
+          {
+            "description": "Comma-separated Tomatometer values from browse/filters",
+            "enum": [
+              "fresh",
+              "rotten"
+            ],
+            "in": "query",
+            "name": "critics",
+            "type": "string",
+            "x-example": "fresh"
+          },
+          {
+            "description": "Comma-separated streaming/service values from browse/filters",
+            "enum": [
+              "theaters",
+              "fandango",
+              "apple-tv-plus",
+              "netflix",
+              "prime-video",
+              "disney-plus",
+              "max",
+              "peacock",
+              "hulu",
+              "paramount-plus",
+              "amc-plus",
+              "acorn-tv",
+              "apple-tv"
+            ],
+            "in": "query",
+            "name": "affiliates",
+            "type": "string",
+            "x-example": "netflix"
+          },
+          {
+            "description": "Opaque next-page cursor returned in data.page_info.end_cursor",
+            "in": "query",
+            "name": "after",
+            "type": "string",
+            "x-example": "Mjk="
+          },
+          {
+            "description": "Rows to return, default 30 (one full page), max 30. The cursor always moves past the whole 30-row page, so keep the default when paging",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 30
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.browseResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes TV discovery rows",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/critic": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Rotten Tomatoes critic's profile: display name, initials, vanity, encrypted critic id, biography, website, top-critic and Tomatometer-approved flags, review and publication counts, follower/following counts, critics groups, the publications they write for and their most recent reviews. The profile is read directly from Rotten Tomatoes' feed (normally a second or two), with a slower browser fallback when the feed cannot be read. An unknown critic path returns 404. Pass exactly one of `path` or `url`.",
+        "operationId": "rottentomatoes-critic",
+        "parameters": [
+          {
+            "description": "Rotten Tomatoes critic path: /critic/{slug}. /critics/{slug} (the form critics/authors returns) and /profiles/critic/{slug} are accepted too",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/critic/mark-kermode"
+          },
+          {
+            "description": "Absolute https://www.rottentomatoes.com critic URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.rottentomatoes.com/critic/mark-kermode"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.criticResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes critic profile",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/critic/publications": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the publications one Rotten Tomatoes critic writes for: publication name, editorial site URL, logo image, encrypted and numeric publication ids, and the top-publication and Tomatometer-approved flags. The list is read directly from Rotten Tomatoes' feed (normally a second or two), with a slower browser fallback when the feed cannot be read. Only the first page is served today; `data.page_info.end_cursor` reports that more exist. An unknown critic path returns 404. Pass exactly one of `path` or `url`.",
+        "operationId": "rottentomatoes-critic-publications",
+        "parameters": [
+          {
+            "description": "Rotten Tomatoes critic path: /critic/{slug}. /critics/{slug} (the form critics/authors returns) and /profiles/critic/{slug} are accepted too",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/critic/mark-kermode"
+          },
+          {
+            "description": "Absolute https://www.rottentomatoes.com critic URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.rottentomatoes.com/critic/mark-kermode"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.criticPublicationsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes critic publications",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/critic/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the movie reviews published by one critic, newest first. Each review carries a stable `id`, ISO `created_at`/`updated_at`, the publication, the original article URL and a `media` object naming the reviewed title (with its path, URL and poster). The list is pageable `limit` reviews at a time: pass `data.page_info.end_cursor` as `after` and keep `limit` the same while paging. It is read directly from Rotten Tomatoes' review feed (`data.transport` is `feed_api`, normally a second or two), with a slower browser fallback (`browser_render`, at most five pages) when the feed cannot be read. A critic with no reviews returns 200 with an empty `reviews` array; an unknown critic path returns 404. `data.subject.kind` is `critic` and `data.subject.title` is the reviewer's display name as Rotten Tomatoes prints it.",
+        "operationId": "rottentomatoes-critic-reviews",
+        "parameters": [
+          {
+            "description": "Rotten Tomatoes critic path: /critic/{slug}. /critics/{slug} (the form critics/authors returns) and /profiles/critic/{slug} are accepted too",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/critic/mark-kermode"
+          },
+          {
+            "description": "Absolute https://www.rottentomatoes.com critic URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.rottentomatoes.com/critic/mark-kermode"
+          },
+          {
+            "description": "Reviews per page, default 10, max 20. Keep it the same on every page of one walk: the cursor is a page index times this value.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "Pagination cursor: pass data.page_info.end_cursor from the previous response, with the same limit. Lists can be paged through the available reviews.",
+            "in": "query",
+            "name": "after",
+            "type": "string",
+            "x-example": "MQ=="
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes reviews by one critic",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/critics/authors": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns current or inactive critics from Rotten Tomatoes' public author directory. Browse one letter or search by name; use `next_cursor` as `after` or `previous_cursor` as `before`, as indicated by the corresponding page flag. The letter values come from the live directory controls.",
+        "operationId": "rottentomatoes-critics-authors",
+        "parameters": [
+          {
+            "description": "Directory letter. Omit when using search; default a.",
+            "enum": [
+              "#",
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g",
+              "h",
+              "i",
+              "j",
+              "k",
+              "l",
+              "m",
+              "n",
+              "o",
+              "p",
+              "q",
+              "r",
+              "s",
+              "t",
+              "u",
+              "v",
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "in": "query",
+            "name": "letter",
+            "type": "string",
+            "x-example": "a"
+          },
+          {
+            "description": "Search critics by name; cannot be combined with letter",
+            "in": "query",
+            "name": "search",
+            "type": "string",
+            "x-example": "Mae Abdulbaki"
+          },
+          {
+            "description": "Include the site's inactive critics list",
+            "in": "query",
+            "name": "inactive",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Opaque cursor from data.next_cursor",
+            "in": "query",
+            "name": "after",
+            "type": "string",
+            "x-example": "MQ=="
+          },
+          {
+            "description": "Opaque cursor from data.previous_cursor; cannot be combined with after",
+            "in": "query",
+            "name": "before",
+            "type": "string",
+            "x-example": "MA=="
+          },
+          {
+            "description": "Rows per page, default 100, range 1 to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 100
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.criticsAuthorsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes critic directory",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/editorial/content": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists paginated editorial records from the selected public content type. The pages collection lists public editorial section and campaign indexes. Use the editorial types endpoint to discover accepted type values.",
+        "operationId": "rottentomatoes-editorial-content",
+        "parameters": [
+          {
+            "description": "Editorial content type",
+            "enum": [
+              "article",
+              "guide",
+              "gallery",
+              "hub-subpage",
+              "non-rt-publication",
+              "rt-hub",
+              "how-to",
+              "otg-article",
+              "prev",
+              "rt_poll",
+              "pages"
+            ],
+            "in": "query",
+            "name": "type",
+            "required": true,
+            "type": "string",
+            "x-example": "guide"
+          },
+          {
+            "description": "Optional text filter; maximum 200 bytes",
+            "in": "query",
+            "name": "query",
+            "type": "string",
+            "x-example": "horror"
+          },
+          {
+            "description": "One-based result page from 1 to 10000; default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Rows per page, default 20, range 1 to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Optional editorial taxonomy; discover type support from /rottentomatoes/editorial/taxonomies",
+            "enum": [
+              "categories",
+              "tags",
+              "related-movie-id",
+              "related-tv-season-id",
+              "related-tv-series-id",
+              "related-tv-episode-id",
+              "related-celebrity-id",
+              "publication",
+              "franchise",
+              "coauthors"
+            ],
+            "in": "query",
+            "name": "taxonomy",
+            "type": "string",
+            "x-example": "related-movie-id"
+          },
+          {
+            "description": "Comma-separated positive term IDs; required with taxonomy",
+            "in": "query",
+            "name": "term_ids",
+            "type": "string",
+            "x-example": "121877,121876"
+          },
+          {
+            "description": "Whether any or all selected terms must match; default OR",
+            "enum": [
+              "AND",
+              "OR"
+            ],
+            "in": "query",
+            "name": "operator",
+            "type": "string",
+            "x-example": "OR"
+          },
+          {
+            "description": "For categories only, include child categories; default false",
+            "in": "query",
+            "name": "include_children",
+            "type": "boolean",
+            "x-example": false
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.editorialContentResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes editorial content listing",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/editorial/detail": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the public body, paragraphs, headings, links, images, and video embeds from an Editorial article, gallery, guide, on-the-go article, or preview. Discover paths from editorial content collections. The response body_html preserves public Gutenberg/ranked-list markup.",
+        "operationId": "rottentomatoes-editorial-detail",
+        "parameters": [
+          {
+            "description": "Discovered Editorial content path",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "/guide/all-brad-pitt-movies-ranked-by-tomatometer/"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.editorialDetailResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes editorial article detail",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/editorial/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches public Rotten Tomatoes editorial content, including articles and guides. Results include content subtype plus total-page metadata.",
+        "operationId": "rottentomatoes-editorial-search",
+        "parameters": [
+          {
+            "description": "Editorial search text; maximum 200 bytes",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "horror"
+          },
+          {
+            "description": "One-based result page from 1 to 10000; default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Rows per page, default 10, range 1 to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.editorialSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes editorial search",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/editorial/section": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the rendered article cards for a discovered editorial page, RT hub, or hub subpage. Discover paths through editorial content types `pages`, `rt-hub`, and `hub-subpage`. Static pages use `articles_page` pagination upstream; hubs use `/page/{n}/`.",
+        "operationId": "rottentomatoes-editorial-section",
+        "parameters": [
+          {
+            "description": "Discovered editorial section path",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "/countdown/"
+          },
+          {
+            "description": "One-based page, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 2
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.editorialSectionResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes editorial section archive",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/editorial/taxonomies": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the complete set of public editorial term vocabularies accepted by the term discovery endpoint, with the content types each taxonomy filters.",
+        "operationId": "rottentomatoes-editorial-taxonomies",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.editorialTaxonomiesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes editorial taxonomy discovery",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/editorial/terms": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Pages public terms from one discovered editorial taxonomy. All taxonomy values are listed by `/rottentomatoes/editorial/taxonomies`; `parent` is accepted only for `categories`, while `offset` is supported by all other taxonomies.",
+        "operationId": "rottentomatoes-editorial-terms",
+        "parameters": [
+          {
+            "description": "Editorial taxonomy value",
+            "enum": [
+              "categories",
+              "tags",
+              "related-movie-id",
+              "related-tv-season-id",
+              "related-tv-series-id",
+              "related-tv-episode-id",
+              "related-celebrity-id",
+              "publication",
+              "franchise",
+              "coauthors"
+            ],
+            "in": "query",
+            "name": "taxonomy",
+            "required": true,
+            "type": "string",
+            "x-example": "coauthors"
+          },
+          {
+            "description": "Optional term search; maximum 200 bytes",
+            "in": "query",
+            "name": "search",
+            "type": "string",
+            "x-example": "RT Staff"
+          },
+          {
+            "description": "One-based page, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Terms per page, default 20, range 1 to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "When true, omit terms with no assigned content",
+            "in": "query",
+            "name": "hide_empty",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Term sort direction",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string",
+            "x-example": "desc"
+          },
+          {
+            "description": "Term sort key",
+            "enum": [
+              "id",
+              "include",
+              "name",
+              "slug",
+              "include_slugs",
+              "term_group",
+              "description",
+              "count"
+            ],
+            "in": "query",
+            "name": "orderby",
+            "type": "string",
+            "x-example": "count"
+          },
+          {
+            "description": "Comma-separated positive term IDs to include",
+            "in": "query",
+            "name": "include",
+            "type": "string",
+            "x-example": "10732,10733"
+          },
+          {
+            "description": "Comma-separated positive term IDs to exclude",
+            "in": "query",
+            "name": "exclude",
+            "type": "string",
+            "x-example": "10733"
+          },
+          {
+            "description": "Optional term slug or comma-separated slugs",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "cap-rt-staff"
+          },
+          {
+            "description": "Filter to terms assigned to this content record",
+            "in": "query",
+            "name": "post",
+            "type": "integer",
+            "x-example": 297765
+          },
+          {
+            "description": "Zero-based offset; accepted except for categories",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 100
+          },
+          {
+            "description": "Category parent ID; accepted only for categories",
+            "in": "query",
+            "name": "parent",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.editorialTermsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes editorial taxonomy terms",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/editorial/types": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the editorial content types Rotten Tomatoes accepts as `type` on its editorial content endpoint, each with a `value` and `label` (for example `article`, `guide`, `gallery`, `rt-hub` and `pages`). The set was last verified on 2026-09-26, shown in `verified_at`. The `pages` type returns metadata and permalinks, not page bodies.",
+        "operationId": "rottentomatoes-editorial-types",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.editorialContentTypesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes editorial content types",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/episode": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Rotten Tomatoes TV episode metadata, scorecard data, parent series/season metadata, and public video metadata. Pass exactly one of `path` or `url`.",
+        "operationId": "rottentomatoes-episode",
+        "parameters": [
+          {
+            "description": "Rotten Tomatoes episode path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/tv/breaking_bad/s01/e01"
+          },
+          {
+            "description": "Absolute https://www.rottentomatoes.com episode URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.rottentomatoes.com/tv/breaking_bad/s01/e01"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.episodeResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes episode detail",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/episode/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the critic reviews of one TV episode, newest first, read the same way as the season and movie feeds. Reviews carry a stable `id`, ISO `created_at`/`updated_at`, the critic identity and the original article URL. The list is pageable `limit` reviews at a time: pass `data.page_info.end_cursor` as `after` and keep `limit` the same while paging. It is read directly from Rotten Tomatoes' review feed (`data.transport` is `feed_api`, normally about a second), with a slower browser fallback (`browser_render`, at most five pages) when the feed cannot be read. Episode review lists are often small or empty: an episode nobody has reviewed yet returns 200 with an empty `reviews` array. `data.subject` identifies the episode.",
+        "operationId": "rottentomatoes-episode-reviews",
+        "parameters": [
+          {
+            "description": "Rotten Tomatoes episode path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/tv/breaking_bad/s01/e01"
+          },
+          {
+            "description": "Absolute https://www.rottentomatoes.com episode URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.rottentomatoes.com/tv/breaking_bad/s01/e01"
+          },
+          {
+            "description": "Review list: critics (default), top-critics or audience.",
+            "enum": [
+              "critics",
+              "top-critics",
+              "audience"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "critics"
+          },
+          {
+            "description": "Reviews per page, default 10, max 20. Keep it the same on every page of one walk: the cursor is a page index times this value.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "Pagination cursor: pass data.page_info.end_cursor from the previous response, with the same limit. Critic cursors are base64 page indexes; audience cursors are opaque keyset values that should be passed back unchanged. The feed has no 500-review ceiling; browser fallback is capped at five pages.",
+            "in": "query",
+            "name": "after",
+            "type": "string",
+            "x-example": "MQ=="
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes TV episode critic reviews",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/movie": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Rotten Tomatoes movie metadata, scorecard data, and representative audience reviews. Pass exactly one of `path` or `url`.",
+        "operationId": "rottentomatoes-movie",
+        "parameters": [
+          {
+            "description": "Rotten Tomatoes movie path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/m/inception"
+          },
+          {
+            "description": "Absolute https://www.rottentomatoes.com movie URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.rottentomatoes.com/m/inception"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.movieResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes movie detail",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/movie/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Rotten Tomatoes movie reviews, newest first. All four `type` values return the full review feed in one request: each review carries a stable `id`, ISO `created_at`/`updated_at` timestamps, the critic identity and the original article URL, and the list is pageable `limit` reviews at a time: pass `data.page_info.end_cursor` back as `after` for the next page and keep `limit` the same while paging. `data.transport` is `feed_api` for that path. A title with no reviews yet, or a top-critics or audience list that is still empty, returns 200 with an empty `reviews` array. If the feed cannot be read the service loads the movie's own review page the way a visitor's browser does and reads the list that page receives (`transport: browser_render`, slower, at most five pages); if that also fails for the first page, the movie page's embedded sample of about 6 reviews is served with `render_error` set (`transport: public_page`) and the call is not charged. `data.subject.kind` is `movie`, and `data.movie` remains present for compatibility. `data.fetched_at` and the `X-Cache` and `X-Availability-Last-Success-*` response headers show how fresh the data is. Pass exactly one of `path` or `url`. Supported `type` values are `critics`, `top-critics`, `audience`, and `verified-audience`.",
+        "operationId": "rottentomatoes-movie-reviews",
+        "parameters": [
+          {
+            "description": "Rotten Tomatoes movie path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/m/inception"
+          },
+          {
+            "description": "Absolute https://www.rottentomatoes.com movie URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.rottentomatoes.com/m/inception"
+          },
+          {
+            "description": "Review type: critics, top-critics, audience, verified-audience",
+            "enum": [
+              "critics",
+              "top-critics",
+              "audience",
+              "verified-audience"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "critics"
+          },
+          {
+            "description": "Reviews per page, default 10, max 20. Keep it the same on every page of one walk: the critic cursor is a page index times this value.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "Pagination cursor: pass data.page_info.end_cursor from the previous response. Critic cursors are base64 page indexes; audience cursors are opaque keyset values that should be passed back unchanged. The feed has no 500-review ceiling; browser fallback is capped at five pages. Invalid cursors are rejected before upstream work.",
+            "in": "query",
+            "name": "after",
+            "type": "string",
+            "x-example": "MQ=="
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes movie reviews",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/movie/videos": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the videos Rotten Tomatoes lists for one movie: trailers and clips with the video id, title, kind (`TRAILER`/`OTHER`), duration, thumbnail, playable stream/playlist URL and the video page URL. The primary video reference is read from the movie page and the list comes from Rotten Tomatoes' open JSON endpoint (`/cnapi/videos`), so it is as fast as other endpoints. A movie with no listed video returns an empty `data.videos` rather than an error. `data.fetched_at` is the UTC time the data was fetched. Pass exactly one of `path` or `url`.",
+        "operationId": "rottentomatoes-movie-videos",
+        "parameters": [
+          {
+            "description": "Rotten Tomatoes movie path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/m/clayface"
+          },
+          {
+            "description": "Absolute https://www.rottentomatoes.com movie URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.rottentomatoes.com/m/clayface"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.movieVideosResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes movie videos and trailers",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/movies": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the details of up to 20 Rotten Tomatoes movies in one call, in the order requested. Each entry carries the title, synopsis, path and URL, `ems_id`, runtime, release date/year, production companies, the release runs with distributors, the Tomatometer and Popcornmeter scores, the score variants for all critics, top critics, all audience and verified audience, the critics and audience consensus, and `where_to_watch`: the public streaming, rental and purchase offers with provider name, link, licence, quality, price and availability date. Those are public provider pages, not playable media URLs. Identifiers that resolve to nothing are listed in `data.not_found` instead of failing the call. Pass exactly one of `ids` (Rotten Tomatoes `ems_id` values) or `paths` (Rotten Tomatoes movie paths or URLs); the `paths` form resolves each path first, so it costs one extra upstream read per path. The headline Tomatometer and Popcornmeter carry no counts; review and rating counts are in the score variants (for the number of critic reviews read `scores.critics_all.review_count`). Review samples are not returned here: use `/rottentomatoes/movie/reviews` for reviews. `data.fetched_at` is the UTC fetch time.",
+        "operationId": "rottentomatoes-movies",
+        "parameters": [
+          {
+            "description": "Comma-separated Rotten Tomatoes ems_id values, 1 to 20",
+            "in": "query",
+            "name": "ids",
+            "type": "string",
+            "x-example": "d5639ed5-2dfe-44a3-8ed2-1cb3ea99855f"
+          },
+          {
+            "description": "Comma-separated Rotten Tomatoes movie paths or URLs, 1 to 20",
+            "in": "query",
+            "name": "paths",
+            "type": "string",
+            "x-example": "/m/clayface"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.moviesBatchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes movie details, several at once",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/person": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Rotten Tomatoes celebrity/person metadata and filmography rows. Pass exactly one of `path` or `url`.",
+        "operationId": "rottentomatoes-person",
+        "parameters": [
+          {
+            "description": "Rotten Tomatoes person path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/celebrity/christopher_nolan"
+          },
+          {
+            "description": "Absolute https://www.rottentomatoes.com person URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.rottentomatoes.com/celebrity/christopher_nolan"
+          },
+          {
+            "description": "Filmography list to page: movie or tv. Omit to use the page's embedded first page.",
+            "enum": [
+              "movie",
+              "tv"
+            ],
+            "in": "query",
+            "name": "media_type",
+            "type": "string",
+            "x-example": "movie"
+          },
+          {
+            "description": "Filmography sort order. Omit for newest.",
+            "enum": [
+              "newest",
+              "oldest",
+              "audience_highest",
+              "audience_lowest",
+              "critic_highest",
+              "critic_lowest"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "newest"
+          },
+          {
+            "description": "Filmography pagination cursor: pass data.page_info.end_cursor from the previous response.",
+            "in": "query",
+            "name": "after",
+            "type": "string",
+            "x-example": "MjM="
+          },
+          {
+            "description": "Filmography page size. Defaults to 20; a value above 100 is lowered to 100; a negative value is rejected.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.personResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes person detail and filmography",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/publication": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Rotten Tomatoes publication: its name, encrypted id, editorial page, image, whether it is a top publication and Tomatometer approved, its follower and review counts, and the critics who write for it with their names, encrypted ids, profile URLs and top-critic flags. Take the `id` from `encrypted_publication_id` (or `publication_id`) on any review row returned by the review endpoints. `data.fetched_at` is the UTC fetch time.",
+        "operationId": "rottentomatoes-publication",
+        "parameters": [
+          {
+            "description": "Publication id: encrypted_publication_id or publication_id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "ld6ANN0Z"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.publicationResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes publication profile",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/publication/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the critic reviews one Rotten Tomatoes publication has published, newest first: stable review ids, ISO `created_at`/`updated_at` times, the critic identity, the publication name, the quote, the score sentiment and the original article URL. Pass `data.page_info.end_cursor` back as `after` for the next page, with the same `limit` (max 20). `data.subject.kind` is `publication` and `data.subject.title` is the outlet's name. An empty list is a `200` with no reviews. The `id` must be the encrypted publication id (`encrypted_publication_id` on any review row); a numeric id is rejected. `data.fetched_at` is the UTC fetch time.",
+        "operationId": "rottentomatoes-publication-reviews",
+        "parameters": [
+          {
+            "description": "Publication id: encrypted_publication_id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "ld6ANN0Z"
+          },
+          {
+            "description": "Reviews per page, default 10, max 20. Keep it the same on every page of one walk.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "Pagination cursor: pass data.page_info.end_cursor from the previous response",
+            "in": "query",
+            "name": "after",
+            "type": "string",
+            "x-example": "MQ=="
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.publicationReviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes publication reviews",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Rotten Tomatoes movies by the required `query`, returning up to `limit` rows (default 10, max 20). Each row has the title, URL, release year or start and end year, `tomatometer_score` and sentiment, `certified_fresh`, cast and image. No matches returns an empty `results` array.",
+        "operationId": "rottentomatoes-search",
+        "parameters": [
+          {
+            "description": "Search query",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "inception"
+          },
+          {
+            "description": "Rows to return, default 10, max 20",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes movie search",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/season": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Rotten Tomatoes TV season metadata, scorecard data, parent series metadata, and episode rows. Pass exactly one of `path` or `url`.",
+        "operationId": "rottentomatoes-season",
+        "parameters": [
+          {
+            "description": "Rotten Tomatoes season path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/tv/breaking_bad/s01"
+          },
+          {
+            "description": "Absolute https://www.rottentomatoes.com season URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.rottentomatoes.com/tv/breaking_bad/s01"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.seasonResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes season detail",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/season/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the critic reviews of one TV season, newest first. Each review has a stable `id`, ISO `created_at`/`updated_at` timestamps, the critic identity and the original article URL. The list is pageable `limit` reviews at a time: pass `data.page_info.end_cursor` as `after` and keep `limit` the same while paging. It is read directly from Rotten Tomatoes' review feed (`data.transport` is `feed_api`, normally about a second); if the feed cannot be read, the service may fall back to loading the season's reviews page in a browser (`transport: browser_render`, much slower and at most five pages deep). A season with no critic reviews yet returns 200 with an empty `reviews` array. `data.subject` identifies the season. `data.fetched_at`, `X-Cache` and `X-Availability-Last-Success-*` describe freshness. Pass exactly one of `path` or `url`.",
+        "operationId": "rottentomatoes-season-reviews",
+        "parameters": [
+          {
+            "description": "Rotten Tomatoes season path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/tv/breaking_bad/s01"
+          },
+          {
+            "description": "Absolute https://www.rottentomatoes.com season URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.rottentomatoes.com/tv/breaking_bad/s01"
+          },
+          {
+            "description": "Review list: critics (default), top-critics or audience.",
+            "enum": [
+              "critics",
+              "top-critics",
+              "audience"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "critics"
+          },
+          {
+            "description": "Reviews per page, default 10, max 20. Keep it the same on every page of one walk: the cursor is a page index times this value.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "Pagination cursor: pass data.page_info.end_cursor from the previous response. Critic cursors are base64 page indexes; audience cursors are opaque keyset values that should be passed back unchanged. The feed has no 500-review ceiling; browser fallback is capped at five pages.",
+            "in": "query",
+            "name": "after",
+            "type": "string",
+            "x-example": "MQ=="
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes TV season critic reviews",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/series": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Rotten Tomatoes TV series metadata and scorecard data. Pass exactly one of `path` or `url`.",
+        "operationId": "rottentomatoes-series",
+        "parameters": [
+          {
+            "description": "Rotten Tomatoes series path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/tv/breaking_bad"
+          },
+          {
+            "description": "Absolute https://www.rottentomatoes.com series URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.rottentomatoes.com/tv/breaking_bad"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.seriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes series detail",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/sitemap/urls": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of URLs from one child sitemap. Discover valid `name` values with `rottentomatoes-sitemaps`; use offset/limit to page through the complete sitemap.",
+        "operationId": "rottentomatoes-sitemap-urls",
+        "parameters": [
+          {
+            "description": "Sitemap name returned by /rottentomatoes/sitemaps",
+            "in": "query",
+            "name": "name",
+            "required": true,
+            "type": "string",
+            "x-example": "movie_0"
+          },
+          {
+            "description": "Zero-based offset, default 0",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "URLs to return, default 100, max 500",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 100
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.sitemapURLResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes sitemap URL page",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    },
+    "/rottentomatoes/sitemaps": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the live sitemap index and every named child sitemap, including movie, TV series, season, episode, person, critic, publication, browse-list, and static route inventories.",
+        "operationId": "rottentomatoes-sitemaps",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/rottentomatoes.sitemapIndexResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Rotten Tomatoes sitemap discovery",
+        "tags": [
+          "rottentomatoes"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "rottentomatoes"
+    }
+  ]
+}

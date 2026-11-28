@@ -1,0 +1,2406 @@
+{
+  "platform": "rottentomatoes",
+  "operationCount": 29,
+  "operationIds": [
+    "rottentomatoes-browse-filters",
+    "rottentomatoes-browse-movies",
+    "rottentomatoes-browse-tv",
+    "rottentomatoes-critic",
+    "rottentomatoes-critic-publications",
+    "rottentomatoes-critic-reviews",
+    "rottentomatoes-critics-authors",
+    "rottentomatoes-editorial-content",
+    "rottentomatoes-editorial-detail",
+    "rottentomatoes-editorial-search",
+    "rottentomatoes-editorial-section",
+    "rottentomatoes-editorial-taxonomies",
+    "rottentomatoes-editorial-terms",
+    "rottentomatoes-editorial-types",
+    "rottentomatoes-episode",
+    "rottentomatoes-episode-reviews",
+    "rottentomatoes-movie",
+    "rottentomatoes-movie-reviews",
+    "rottentomatoes-movie-videos",
+    "rottentomatoes-movies",
+    "rottentomatoes-person",
+    "rottentomatoes-publication",
+    "rottentomatoes-publication-reviews",
+    "rottentomatoes-search",
+    "rottentomatoes-season",
+    "rottentomatoes-season-reviews",
+    "rottentomatoes-series",
+    "rottentomatoes-sitemap-urls",
+    "rottentomatoes-sitemaps"
+  ],
+  "methods": {
+    "browse_filters": "rottentomatoes-browse-filters",
+    "browse_movies": "rottentomatoes-browse-movies",
+    "browse_tv": "rottentomatoes-browse-tv",
+    "critic": "rottentomatoes-critic",
+    "critic_publications": "rottentomatoes-critic-publications",
+    "critic_reviews": "rottentomatoes-critic-reviews",
+    "critics_authors": "rottentomatoes-critics-authors",
+    "editorial_content": "rottentomatoes-editorial-content",
+    "editorial_detail": "rottentomatoes-editorial-detail",
+    "editorial_search": "rottentomatoes-editorial-search",
+    "editorial_section": "rottentomatoes-editorial-section",
+    "editorial_taxonomies": "rottentomatoes-editorial-taxonomies",
+    "editorial_terms": "rottentomatoes-editorial-terms",
+    "editorial_types": "rottentomatoes-editorial-types",
+    "episode": "rottentomatoes-episode",
+    "episode_reviews": "rottentomatoes-episode-reviews",
+    "movie": "rottentomatoes-movie",
+    "movie_reviews": "rottentomatoes-movie-reviews",
+    "movie_videos": "rottentomatoes-movie-videos",
+    "movies": "rottentomatoes-movies",
+    "person": "rottentomatoes-person",
+    "publication": "rottentomatoes-publication",
+    "publication_reviews": "rottentomatoes-publication-reviews",
+    "search": "rottentomatoes-search",
+    "season": "rottentomatoes-season",
+    "season_reviews": "rottentomatoes-season-reviews",
+    "series": "rottentomatoes-series",
+    "sitemap_urls": "rottentomatoes-sitemap-urls",
+    "sitemaps": "rottentomatoes-sitemaps"
+  },
+  "operations": {
+    "rottentomatoes-browse-filters": {
+      "id": "rottentomatoes-browse-filters",
+      "method": "GET",
+      "path": "/rottentomatoes/browse/filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "list",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "movies_in_theaters",
+            "movies_at_home",
+            "movies_coming_soon",
+            "tv_series_browse"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Browse list: movies_in_theaters, movies_at_home, movies_coming_soon, tv_series_browse",
+          "enum": [
+            "movies_in_theaters",
+            "movies_at_home",
+            "movies_coming_soon",
+            "tv_series_browse"
+          ],
+          "in": "query",
+          "name": "list",
+          "type": "string",
+          "x-example": "movies_in_theaters"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-browse-movies": {
+      "id": "rottentomatoes-browse-movies",
+      "method": "GET",
+      "path": "/rottentomatoes/browse/movies",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "list",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "movies_in_theaters",
+            "movies_at_home",
+            "movies_coming_soon"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "popular",
+            "newest",
+            "top_box_office",
+            "a_z",
+            "critic_highest",
+            "critic_lowest",
+            "audience_highest",
+            "audience_lowest"
+          ]
+        },
+        {
+          "name": "genres",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "action",
+            "adventure",
+            "animation",
+            "anime",
+            "biography",
+            "comedy",
+            "crime",
+            "documentary",
+            "drama",
+            "entertainment",
+            "faith_and_spirituality",
+            "fantasy",
+            "game_show",
+            "lgbtq",
+            "health_and_wellness",
+            "history",
+            "holiday",
+            "horror",
+            "house_and_garden",
+            "kids_and_family",
+            "music",
+            "musical",
+            "mystery_and_thriller",
+            "nature",
+            "news",
+            "reality",
+            "romance",
+            "sci_fi",
+            "short",
+            "soap",
+            "special_interest",
+            "sports",
+            "stand_up",
+            "talk_show",
+            "travel",
+            "variety",
+            "war",
+            "western"
+          ]
+        },
+        {
+          "name": "ratings",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "g",
+            "pg",
+            "pg_13",
+            "r",
+            "nc_17",
+            "nr",
+            "ur"
+          ]
+        },
+        {
+          "name": "audience",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "verified_hot",
+            "upright",
+            "spilled"
+          ]
+        },
+        {
+          "name": "critics",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "certified_fresh",
+            "fresh",
+            "rotten"
+          ]
+        },
+        {
+          "name": "affiliates",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "theaters",
+            "fandango",
+            "apple-tv-plus",
+            "netflix",
+            "prime-video",
+            "disney-plus",
+            "max",
+            "peacock",
+            "hulu",
+            "paramount-plus",
+            "amc-plus",
+            "acorn-tv",
+            "apple-tv"
+          ]
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Movie browse list: movies_in_theaters, movies_at_home, movies_coming_soon",
+          "enum": [
+            "movies_in_theaters",
+            "movies_at_home",
+            "movies_coming_soon"
+          ],
+          "in": "query",
+          "name": "list",
+          "type": "string",
+          "x-example": "movies_in_theaters"
+        },
+        {
+          "description": "Sort value from the selected list's browse/filters response",
+          "enum": [
+            "popular",
+            "newest",
+            "top_box_office",
+            "a_z",
+            "critic_highest",
+            "critic_lowest",
+            "audience_highest",
+            "audience_lowest"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "popular"
+        },
+        {
+          "description": "Comma-separated genre values from browse/filters",
+          "enum": [
+            "action",
+            "adventure",
+            "animation",
+            "anime",
+            "biography",
+            "comedy",
+            "crime",
+            "documentary",
+            "drama",
+            "entertainment",
+            "faith_and_spirituality",
+            "fantasy",
+            "game_show",
+            "lgbtq",
+            "health_and_wellness",
+            "history",
+            "holiday",
+            "horror",
+            "house_and_garden",
+            "kids_and_family",
+            "music",
+            "musical",
+            "mystery_and_thriller",
+            "nature",
+            "news",
+            "reality",
+            "romance",
+            "sci_fi",
+            "short",
+            "soap",
+            "special_interest",
+            "sports",
+            "stand_up",
+            "talk_show",
+            "travel",
+            "variety",
+            "war",
+            "western"
+          ],
+          "in": "query",
+          "name": "genres",
+          "type": "string",
+          "x-example": "action,drama"
+        },
+        {
+          "description": "Comma-separated content ratings from browse/filters",
+          "enum": [
+            "g",
+            "pg",
+            "pg_13",
+            "r",
+            "nc_17",
+            "nr",
+            "ur"
+          ],
+          "in": "query",
+          "name": "ratings",
+          "type": "string",
+          "x-example": "pg_13"
+        },
+        {
+          "description": "Comma-separated Popcornmeter values from browse/filters",
+          "enum": [
+            "verified_hot",
+            "upright",
+            "spilled"
+          ],
+          "in": "query",
+          "name": "audience",
+          "type": "string",
+          "x-example": "upright"
+        },
+        {
+          "description": "Comma-separated Tomatometer values from browse/filters",
+          "enum": [
+            "certified_fresh",
+            "fresh",
+            "rotten"
+          ],
+          "in": "query",
+          "name": "critics",
+          "type": "string",
+          "x-example": "certified_fresh"
+        },
+        {
+          "description": "Comma-separated streaming/service values from browse/filters",
+          "enum": [
+            "theaters",
+            "fandango",
+            "apple-tv-plus",
+            "netflix",
+            "prime-video",
+            "disney-plus",
+            "max",
+            "peacock",
+            "hulu",
+            "paramount-plus",
+            "amc-plus",
+            "acorn-tv",
+            "apple-tv"
+          ],
+          "in": "query",
+          "name": "affiliates",
+          "type": "string",
+          "x-example": "netflix"
+        },
+        {
+          "description": "Opaque next-page cursor returned in data.page_info.end_cursor",
+          "in": "query",
+          "name": "after",
+          "type": "string",
+          "x-example": "Mjk="
+        },
+        {
+          "description": "Rows to return, default 30 (one full page), max 30. The cursor always moves past the whole 30-row page, so keep the default when paging",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 30
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-browse-tv": {
+      "id": "rottentomatoes-browse-tv",
+      "method": "GET",
+      "path": "/rottentomatoes/browse/tv",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "list",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "tv_series_browse"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "popular",
+            "newest",
+            "a_z",
+            "critic_highest",
+            "critic_lowest",
+            "audience_highest",
+            "audience_lowest"
+          ]
+        },
+        {
+          "name": "genres",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "action",
+            "adventure",
+            "animation",
+            "anime",
+            "biography",
+            "comedy",
+            "crime",
+            "documentary",
+            "drama",
+            "entertainment",
+            "faith_and_spirituality",
+            "fantasy",
+            "game_show",
+            "lgbtq",
+            "health_and_wellness",
+            "history",
+            "holiday",
+            "horror",
+            "house_and_garden",
+            "kids_and_family",
+            "music",
+            "musical",
+            "mystery_and_thriller",
+            "nature",
+            "news",
+            "reality",
+            "romance",
+            "sci_fi",
+            "short",
+            "soap",
+            "special_interest",
+            "sports",
+            "stand_up",
+            "talk_show",
+            "travel",
+            "variety",
+            "war",
+            "western"
+          ]
+        },
+        {
+          "name": "ratings",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "tvy",
+            "tvy7",
+            "tvg",
+            "tvpg",
+            "tv14",
+            "tvma"
+          ]
+        },
+        {
+          "name": "audience",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "upright",
+            "spilled"
+          ]
+        },
+        {
+          "name": "critics",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "fresh",
+            "rotten"
+          ]
+        },
+        {
+          "name": "affiliates",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "theaters",
+            "fandango",
+            "apple-tv-plus",
+            "netflix",
+            "prime-video",
+            "disney-plus",
+            "max",
+            "peacock",
+            "hulu",
+            "paramount-plus",
+            "amc-plus",
+            "acorn-tv",
+            "apple-tv"
+          ]
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "TV browse list: tv_series_browse",
+          "enum": [
+            "tv_series_browse"
+          ],
+          "in": "query",
+          "name": "list",
+          "type": "string",
+          "x-example": "tv_series_browse"
+        },
+        {
+          "description": "Sort value from browse/filters",
+          "enum": [
+            "popular",
+            "newest",
+            "a_z",
+            "critic_highest",
+            "critic_lowest",
+            "audience_highest",
+            "audience_lowest"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "popular"
+        },
+        {
+          "description": "Comma-separated genre values from browse/filters",
+          "enum": [
+            "action",
+            "adventure",
+            "animation",
+            "anime",
+            "biography",
+            "comedy",
+            "crime",
+            "documentary",
+            "drama",
+            "entertainment",
+            "faith_and_spirituality",
+            "fantasy",
+            "game_show",
+            "lgbtq",
+            "health_and_wellness",
+            "history",
+            "holiday",
+            "horror",
+            "house_and_garden",
+            "kids_and_family",
+            "music",
+            "musical",
+            "mystery_and_thriller",
+            "nature",
+            "news",
+            "reality",
+            "romance",
+            "sci_fi",
+            "short",
+            "soap",
+            "special_interest",
+            "sports",
+            "stand_up",
+            "talk_show",
+            "travel",
+            "variety",
+            "war",
+            "western"
+          ],
+          "in": "query",
+          "name": "genres",
+          "type": "string",
+          "x-example": "action,drama"
+        },
+        {
+          "description": "Comma-separated content ratings from browse/filters",
+          "enum": [
+            "tvy",
+            "tvy7",
+            "tvg",
+            "tvpg",
+            "tv14",
+            "tvma"
+          ],
+          "in": "query",
+          "name": "ratings",
+          "type": "string",
+          "x-example": "tv14"
+        },
+        {
+          "description": "Comma-separated Popcornmeter values from browse/filters",
+          "enum": [
+            "upright",
+            "spilled"
+          ],
+          "in": "query",
+          "name": "audience",
+          "type": "string",
+          "x-example": "upright"
+        },
+        {
+          "description": "Comma-separated Tomatometer values from browse/filters",
+          "enum": [
+            "fresh",
+            "rotten"
+          ],
+          "in": "query",
+          "name": "critics",
+          "type": "string",
+          "x-example": "fresh"
+        },
+        {
+          "description": "Comma-separated streaming/service values from browse/filters",
+          "enum": [
+            "theaters",
+            "fandango",
+            "apple-tv-plus",
+            "netflix",
+            "prime-video",
+            "disney-plus",
+            "max",
+            "peacock",
+            "hulu",
+            "paramount-plus",
+            "amc-plus",
+            "acorn-tv",
+            "apple-tv"
+          ],
+          "in": "query",
+          "name": "affiliates",
+          "type": "string",
+          "x-example": "netflix"
+        },
+        {
+          "description": "Opaque next-page cursor returned in data.page_info.end_cursor",
+          "in": "query",
+          "name": "after",
+          "type": "string",
+          "x-example": "Mjk="
+        },
+        {
+          "description": "Rows to return, default 30 (one full page), max 30. The cursor always moves past the whole 30-row page, so keep the default when paging",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 30
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-critic": {
+      "id": "rottentomatoes-critic",
+      "method": "GET",
+      "path": "/rottentomatoes/critic",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rotten Tomatoes critic path: /critic/{slug}. /critics/{slug} (the form critics/authors returns) and /profiles/critic/{slug} are accepted too",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/critic/mark-kermode"
+        },
+        {
+          "description": "Absolute https://www.rottentomatoes.com critic URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.rottentomatoes.com/critic/mark-kermode"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-critic-publications": {
+      "id": "rottentomatoes-critic-publications",
+      "method": "GET",
+      "path": "/rottentomatoes/critic/publications",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rotten Tomatoes critic path: /critic/{slug}. /critics/{slug} (the form critics/authors returns) and /profiles/critic/{slug} are accepted too",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/critic/mark-kermode"
+        },
+        {
+          "description": "Absolute https://www.rottentomatoes.com critic URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.rottentomatoes.com/critic/mark-kermode"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-critic-reviews": {
+      "id": "rottentomatoes-critic-reviews",
+      "method": "GET",
+      "path": "/rottentomatoes/critic/reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rotten Tomatoes critic path: /critic/{slug}. /critics/{slug} (the form critics/authors returns) and /profiles/critic/{slug} are accepted too",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/critic/mark-kermode"
+        },
+        {
+          "description": "Absolute https://www.rottentomatoes.com critic URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.rottentomatoes.com/critic/mark-kermode"
+        },
+        {
+          "description": "Reviews per page, default 10, max 20. Keep it the same on every page of one walk: the cursor is a page index times this value.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        },
+        {
+          "description": "Pagination cursor: pass data.page_info.end_cursor from the previous response, with the same limit. Lists can be paged through the available reviews.",
+          "in": "query",
+          "name": "after",
+          "type": "string",
+          "x-example": "MQ=="
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-critics-authors": {
+      "id": "rottentomatoes-critics-authors",
+      "method": "GET",
+      "path": "/rottentomatoes/critics/authors",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "letter",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "#",
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "q",
+            "r",
+            "s",
+            "t",
+            "u",
+            "v",
+            "w",
+            "x",
+            "y",
+            "z"
+          ]
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "inactive",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "before",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Directory letter. Omit when using search; default a.",
+          "enum": [
+            "#",
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "q",
+            "r",
+            "s",
+            "t",
+            "u",
+            "v",
+            "w",
+            "x",
+            "y",
+            "z"
+          ],
+          "in": "query",
+          "name": "letter",
+          "type": "string",
+          "x-example": "a"
+        },
+        {
+          "description": "Search critics by name; cannot be combined with letter",
+          "in": "query",
+          "name": "search",
+          "type": "string",
+          "x-example": "Mae Abdulbaki"
+        },
+        {
+          "description": "Include the site's inactive critics list",
+          "in": "query",
+          "name": "inactive",
+          "type": "boolean",
+          "x-example": false
+        },
+        {
+          "description": "Opaque cursor from data.next_cursor",
+          "in": "query",
+          "name": "after",
+          "type": "string",
+          "x-example": "MQ=="
+        },
+        {
+          "description": "Opaque cursor from data.previous_cursor; cannot be combined with after",
+          "in": "query",
+          "name": "before",
+          "type": "string",
+          "x-example": "MA=="
+        },
+        {
+          "description": "Rows per page, default 100, range 1 to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 100
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-editorial-content": {
+      "id": "rottentomatoes-editorial-content",
+      "method": "GET",
+      "path": "/rottentomatoes/editorial/content",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "article",
+            "guide",
+            "gallery",
+            "hub-subpage",
+            "non-rt-publication",
+            "rt-hub",
+            "how-to",
+            "otg-article",
+            "prev",
+            "rt_poll",
+            "pages"
+          ]
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "taxonomy",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "categories",
+            "tags",
+            "related-movie-id",
+            "related-tv-season-id",
+            "related-tv-series-id",
+            "related-tv-episode-id",
+            "related-celebrity-id",
+            "publication",
+            "franchise",
+            "coauthors"
+          ]
+        },
+        {
+          "name": "term_ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "operator",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "AND",
+            "OR"
+          ]
+        },
+        {
+          "name": "include_children",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Editorial content type",
+          "enum": [
+            "article",
+            "guide",
+            "gallery",
+            "hub-subpage",
+            "non-rt-publication",
+            "rt-hub",
+            "how-to",
+            "otg-article",
+            "prev",
+            "rt_poll",
+            "pages"
+          ],
+          "in": "query",
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "x-example": "guide"
+        },
+        {
+          "description": "Optional text filter; maximum 200 bytes",
+          "in": "query",
+          "name": "query",
+          "type": "string",
+          "x-example": "horror"
+        },
+        {
+          "description": "One-based result page from 1 to 10000; default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Rows per page, default 20, range 1 to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Optional editorial taxonomy; discover type support from /rottentomatoes/editorial/taxonomies",
+          "enum": [
+            "categories",
+            "tags",
+            "related-movie-id",
+            "related-tv-season-id",
+            "related-tv-series-id",
+            "related-tv-episode-id",
+            "related-celebrity-id",
+            "publication",
+            "franchise",
+            "coauthors"
+          ],
+          "in": "query",
+          "name": "taxonomy",
+          "type": "string",
+          "x-example": "related-movie-id"
+        },
+        {
+          "description": "Comma-separated positive term IDs; required with taxonomy",
+          "in": "query",
+          "name": "term_ids",
+          "type": "string",
+          "x-example": "121877,121876"
+        },
+        {
+          "description": "Whether any or all selected terms must match; default OR",
+          "enum": [
+            "AND",
+            "OR"
+          ],
+          "in": "query",
+          "name": "operator",
+          "type": "string",
+          "x-example": "OR"
+        },
+        {
+          "description": "For categories only, include child categories; default false",
+          "in": "query",
+          "name": "include_children",
+          "type": "boolean",
+          "x-example": false
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-editorial-detail": {
+      "id": "rottentomatoes-editorial-detail",
+      "method": "GET",
+      "path": "/rottentomatoes/editorial/detail",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Discovered Editorial content path",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "/guide/all-brad-pitt-movies-ranked-by-tomatometer/"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-editorial-search": {
+      "id": "rottentomatoes-editorial-search",
+      "method": "GET",
+      "path": "/rottentomatoes/editorial/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Editorial search text; maximum 200 bytes",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "horror"
+        },
+        {
+          "description": "One-based result page from 1 to 10000; default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Rows per page, default 10, range 1 to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-editorial-section": {
+      "id": "rottentomatoes-editorial-section",
+      "method": "GET",
+      "path": "/rottentomatoes/editorial/section",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Discovered editorial section path",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "/countdown/"
+        },
+        {
+          "description": "One-based page, default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 2
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-editorial-taxonomies": {
+      "id": "rottentomatoes-editorial-taxonomies",
+      "method": "GET",
+      "path": "/rottentomatoes/editorial/taxonomies",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-editorial-terms": {
+      "id": "rottentomatoes-editorial-terms",
+      "method": "GET",
+      "path": "/rottentomatoes/editorial/terms",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "taxonomy",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "categories",
+            "tags",
+            "related-movie-id",
+            "related-tv-season-id",
+            "related-tv-series-id",
+            "related-tv-episode-id",
+            "related-celebrity-id",
+            "publication",
+            "franchise",
+            "coauthors"
+          ]
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "hide_empty",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "orderby",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "id",
+            "include",
+            "name",
+            "slug",
+            "include_slugs",
+            "term_group",
+            "description",
+            "count"
+          ]
+        },
+        {
+          "name": "include",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "exclude",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "post",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "parent",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Editorial taxonomy value",
+          "enum": [
+            "categories",
+            "tags",
+            "related-movie-id",
+            "related-tv-season-id",
+            "related-tv-series-id",
+            "related-tv-episode-id",
+            "related-celebrity-id",
+            "publication",
+            "franchise",
+            "coauthors"
+          ],
+          "in": "query",
+          "name": "taxonomy",
+          "required": true,
+          "type": "string",
+          "x-example": "coauthors"
+        },
+        {
+          "description": "Optional term search; maximum 200 bytes",
+          "in": "query",
+          "name": "search",
+          "type": "string",
+          "x-example": "RT Staff"
+        },
+        {
+          "description": "One-based page, default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Terms per page, default 20, range 1 to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "When true, omit terms with no assigned content",
+          "in": "query",
+          "name": "hide_empty",
+          "type": "boolean",
+          "x-example": true
+        },
+        {
+          "description": "Term sort direction",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "order",
+          "type": "string",
+          "x-example": "desc"
+        },
+        {
+          "description": "Term sort key",
+          "enum": [
+            "id",
+            "include",
+            "name",
+            "slug",
+            "include_slugs",
+            "term_group",
+            "description",
+            "count"
+          ],
+          "in": "query",
+          "name": "orderby",
+          "type": "string",
+          "x-example": "count"
+        },
+        {
+          "description": "Comma-separated positive term IDs to include",
+          "in": "query",
+          "name": "include",
+          "type": "string",
+          "x-example": "10732,10733"
+        },
+        {
+          "description": "Comma-separated positive term IDs to exclude",
+          "in": "query",
+          "name": "exclude",
+          "type": "string",
+          "x-example": "10733"
+        },
+        {
+          "description": "Optional term slug or comma-separated slugs",
+          "in": "query",
+          "name": "slug",
+          "type": "string",
+          "x-example": "cap-rt-staff"
+        },
+        {
+          "description": "Filter to terms assigned to this content record",
+          "in": "query",
+          "name": "post",
+          "type": "integer",
+          "x-example": 297765
+        },
+        {
+          "description": "Zero-based offset; accepted except for categories",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 100
+        },
+        {
+          "description": "Category parent ID; accepted only for categories",
+          "in": "query",
+          "name": "parent",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-editorial-types": {
+      "id": "rottentomatoes-editorial-types",
+      "method": "GET",
+      "path": "/rottentomatoes/editorial/types",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-episode": {
+      "id": "rottentomatoes-episode",
+      "method": "GET",
+      "path": "/rottentomatoes/episode",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rotten Tomatoes episode path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/tv/breaking_bad/s01/e01"
+        },
+        {
+          "description": "Absolute https://www.rottentomatoes.com episode URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.rottentomatoes.com/tv/breaking_bad/s01/e01"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-episode-reviews": {
+      "id": "rottentomatoes-episode-reviews",
+      "method": "GET",
+      "path": "/rottentomatoes/episode/reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "critics",
+            "top-critics",
+            "audience"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rotten Tomatoes episode path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/tv/breaking_bad/s01/e01"
+        },
+        {
+          "description": "Absolute https://www.rottentomatoes.com episode URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.rottentomatoes.com/tv/breaking_bad/s01/e01"
+        },
+        {
+          "description": "Review list: critics (default), top-critics or audience.",
+          "enum": [
+            "critics",
+            "top-critics",
+            "audience"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "critics"
+        },
+        {
+          "description": "Reviews per page, default 10, max 20. Keep it the same on every page of one walk: the cursor is a page index times this value.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        },
+        {
+          "description": "Pagination cursor: pass data.page_info.end_cursor from the previous response, with the same limit. Critic cursors are base64 page indexes; audience cursors are opaque keyset values that should be passed back unchanged. The feed has no 500-review ceiling; browser fallback is capped at five pages.",
+          "in": "query",
+          "name": "after",
+          "type": "string",
+          "x-example": "MQ=="
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-movie": {
+      "id": "rottentomatoes-movie",
+      "method": "GET",
+      "path": "/rottentomatoes/movie",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rotten Tomatoes movie path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/m/inception"
+        },
+        {
+          "description": "Absolute https://www.rottentomatoes.com movie URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.rottentomatoes.com/m/inception"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-movie-reviews": {
+      "id": "rottentomatoes-movie-reviews",
+      "method": "GET",
+      "path": "/rottentomatoes/movie/reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "critics",
+            "top-critics",
+            "audience",
+            "verified-audience"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rotten Tomatoes movie path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/m/inception"
+        },
+        {
+          "description": "Absolute https://www.rottentomatoes.com movie URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.rottentomatoes.com/m/inception"
+        },
+        {
+          "description": "Review type: critics, top-critics, audience, verified-audience",
+          "enum": [
+            "critics",
+            "top-critics",
+            "audience",
+            "verified-audience"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "critics"
+        },
+        {
+          "description": "Reviews per page, default 10, max 20. Keep it the same on every page of one walk: the critic cursor is a page index times this value.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        },
+        {
+          "description": "Pagination cursor: pass data.page_info.end_cursor from the previous response. Critic cursors are base64 page indexes; audience cursors are opaque keyset values that should be passed back unchanged. The feed has no 500-review ceiling; browser fallback is capped at five pages. Invalid cursors are rejected before upstream work.",
+          "in": "query",
+          "name": "after",
+          "type": "string",
+          "x-example": "MQ=="
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-movie-videos": {
+      "id": "rottentomatoes-movie-videos",
+      "method": "GET",
+      "path": "/rottentomatoes/movie/videos",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rotten Tomatoes movie path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/m/clayface"
+        },
+        {
+          "description": "Absolute https://www.rottentomatoes.com movie URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.rottentomatoes.com/m/clayface"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-movies": {
+      "id": "rottentomatoes-movies",
+      "method": "GET",
+      "path": "/rottentomatoes/movies",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "paths",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated Rotten Tomatoes ems_id values, 1 to 20",
+          "in": "query",
+          "name": "ids",
+          "type": "string",
+          "x-example": "d5639ed5-2dfe-44a3-8ed2-1cb3ea99855f"
+        },
+        {
+          "description": "Comma-separated Rotten Tomatoes movie paths or URLs, 1 to 20",
+          "in": "query",
+          "name": "paths",
+          "type": "string",
+          "x-example": "/m/clayface"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-person": {
+      "id": "rottentomatoes-person",
+      "method": "GET",
+      "path": "/rottentomatoes/person",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "media_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "movie",
+            "tv"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "newest",
+            "oldest",
+            "audience_highest",
+            "audience_lowest",
+            "critic_highest",
+            "critic_lowest"
+          ]
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rotten Tomatoes person path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/celebrity/christopher_nolan"
+        },
+        {
+          "description": "Absolute https://www.rottentomatoes.com person URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.rottentomatoes.com/celebrity/christopher_nolan"
+        },
+        {
+          "description": "Filmography list to page: movie or tv. Omit to use the page's embedded first page.",
+          "enum": [
+            "movie",
+            "tv"
+          ],
+          "in": "query",
+          "name": "media_type",
+          "type": "string",
+          "x-example": "movie"
+        },
+        {
+          "description": "Filmography sort order. Omit for newest.",
+          "enum": [
+            "newest",
+            "oldest",
+            "audience_highest",
+            "audience_lowest",
+            "critic_highest",
+            "critic_lowest"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "newest"
+        },
+        {
+          "description": "Filmography pagination cursor: pass data.page_info.end_cursor from the previous response.",
+          "in": "query",
+          "name": "after",
+          "type": "string",
+          "x-example": "MjM="
+        },
+        {
+          "description": "Filmography page size. Defaults to 20; a value above 100 is lowered to 100; a negative value is rejected.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-publication": {
+      "id": "rottentomatoes-publication",
+      "method": "GET",
+      "path": "/rottentomatoes/publication",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Publication id: encrypted_publication_id or publication_id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "ld6ANN0Z"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-publication-reviews": {
+      "id": "rottentomatoes-publication-reviews",
+      "method": "GET",
+      "path": "/rottentomatoes/publication/reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Publication id: encrypted_publication_id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "ld6ANN0Z"
+        },
+        {
+          "description": "Reviews per page, default 10, max 20. Keep it the same on every page of one walk.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        },
+        {
+          "description": "Pagination cursor: pass data.page_info.end_cursor from the previous response",
+          "in": "query",
+          "name": "after",
+          "type": "string",
+          "x-example": "MQ=="
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-search": {
+      "id": "rottentomatoes-search",
+      "method": "GET",
+      "path": "/rottentomatoes/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search query",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "inception"
+        },
+        {
+          "description": "Rows to return, default 10, max 20",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-season": {
+      "id": "rottentomatoes-season",
+      "method": "GET",
+      "path": "/rottentomatoes/season",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rotten Tomatoes season path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/tv/breaking_bad/s01"
+        },
+        {
+          "description": "Absolute https://www.rottentomatoes.com season URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.rottentomatoes.com/tv/breaking_bad/s01"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-season-reviews": {
+      "id": "rottentomatoes-season-reviews",
+      "method": "GET",
+      "path": "/rottentomatoes/season/reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "critics",
+            "top-critics",
+            "audience"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rotten Tomatoes season path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/tv/breaking_bad/s01"
+        },
+        {
+          "description": "Absolute https://www.rottentomatoes.com season URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.rottentomatoes.com/tv/breaking_bad/s01"
+        },
+        {
+          "description": "Review list: critics (default), top-critics or audience.",
+          "enum": [
+            "critics",
+            "top-critics",
+            "audience"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "critics"
+        },
+        {
+          "description": "Reviews per page, default 10, max 20. Keep it the same on every page of one walk: the cursor is a page index times this value.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        },
+        {
+          "description": "Pagination cursor: pass data.page_info.end_cursor from the previous response. Critic cursors are base64 page indexes; audience cursors are opaque keyset values that should be passed back unchanged. The feed has no 500-review ceiling; browser fallback is capped at five pages.",
+          "in": "query",
+          "name": "after",
+          "type": "string",
+          "x-example": "MQ=="
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-series": {
+      "id": "rottentomatoes-series",
+      "method": "GET",
+      "path": "/rottentomatoes/series",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rotten Tomatoes series path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/tv/breaking_bad"
+        },
+        {
+          "description": "Absolute https://www.rottentomatoes.com series URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.rottentomatoes.com/tv/breaking_bad"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-sitemap-urls": {
+      "id": "rottentomatoes-sitemap-urls",
+      "method": "GET",
+      "path": "/rottentomatoes/sitemap/urls",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "name",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Sitemap name returned by /rottentomatoes/sitemaps",
+          "in": "query",
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "x-example": "movie_0"
+        },
+        {
+          "description": "Zero-based offset, default 0",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        },
+        {
+          "description": "URLs to return, default 100, max 500",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 100
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "rottentomatoes-sitemaps": {
+      "id": "rottentomatoes-sitemaps",
+      "method": "GET",
+      "path": "/rottentomatoes/sitemaps",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

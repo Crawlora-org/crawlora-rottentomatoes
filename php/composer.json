@@ -1,0 +1,49 @@
+{
+  "name": "crawlora/rottentomatoes",
+  "description": "Crawlora Rotten Tomatoes API client with 29 endpoints for movie and TV discovery, browse filters, critic profiles, reviews, and title details",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "rottentomatoes",
+    "rotten-tomatoes",
+    "rottentomatoes-api",
+    "rotten-tomatoes-api",
+    "rottentomatoes-scraper",
+    "rotten-tomatoes-scraper",
+    "rottentomatoes-data",
+    "rotten-tomatoes-data",
+    "rottentomatoes-movie-tv-discovery",
+    "rottentomatoes-browse-filters",
+    "rottentomatoes-critic-profiles",
+    "rottentomatoes-reviews",
+    "rottentomatoes-title-details"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Rottentomatoes\\": "src/Crawlora/Rottentomatoes/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Rottentomatoes\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=rottentomatoes-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-rottentomatoes",
+    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=rottentomatoes-php-api-docs"
+  }
+}
