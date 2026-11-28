@@ -13,7 +13,9 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            rottentomatoes: RottentomatoesApi { inner: Arc::clone(&inner) },
+            rottentomatoes: RottentomatoesApi {
+                inner: Arc::clone(&inner),
+            },
         }
     }
 }
@@ -391,11 +393,7 @@ impl RottentomatoesApi {
 
     pub async fn critic(&self, params: RottentomatoesCriticParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "rottentomatoes-critic",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("rottentomatoes-critic", &params, RequestOptions::default())
             .await
     }
 
@@ -531,11 +529,7 @@ impl RottentomatoesApi {
 
     pub async fn episode(&self, params: RottentomatoesEpisodeParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "rottentomatoes-episode",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("rottentomatoes-episode", &params, RequestOptions::default())
             .await
     }
 
@@ -554,11 +548,7 @@ impl RottentomatoesApi {
 
     pub async fn movie(&self, params: RottentomatoesMovieParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "rottentomatoes-movie",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("rottentomatoes-movie", &params, RequestOptions::default())
             .await
     }
 
@@ -590,21 +580,13 @@ impl RottentomatoesApi {
 
     pub async fn movies(&self, params: RottentomatoesMoviesParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "rottentomatoes-movies",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("rottentomatoes-movies", &params, RequestOptions::default())
             .await
     }
 
     pub async fn person(&self, params: RottentomatoesPersonParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "rottentomatoes-person",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("rottentomatoes-person", &params, RequestOptions::default())
             .await
     }
 
@@ -636,21 +618,13 @@ impl RottentomatoesApi {
 
     pub async fn search(&self, params: RottentomatoesSearchParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "rottentomatoes-search",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("rottentomatoes-search", &params, RequestOptions::default())
             .await
     }
 
     pub async fn season(&self, params: RottentomatoesSeasonParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "rottentomatoes-season",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("rottentomatoes-season", &params, RequestOptions::default())
             .await
     }
 
@@ -669,11 +643,7 @@ impl RottentomatoesApi {
 
     pub async fn series(&self, params: RottentomatoesSeriesParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "rottentomatoes-series",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("rottentomatoes-series", &params, RequestOptions::default())
             .await
     }
 
@@ -702,5 +672,4 @@ impl RottentomatoesApi {
             )
             .await
     }
-
 }
