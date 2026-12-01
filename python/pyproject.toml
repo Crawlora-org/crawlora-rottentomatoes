@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "crawlora-rottentomatoes"
 version = "0.1.0"
-description = "Crawlora Rotten Tomatoes API client with 29 endpoints for movie and TV discovery, browse filters, critic profiles, reviews, and title details"
+description = "Python client for Crawlora's hosted Rotten Tomatoes API. Access movie and TV discovery, browse filters, critic profiles, reviews, and title details."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "rottentomatoes", "rotten-tomatoes", "rottentomatoes-api", "rotten-tomatoes-api", "rottentomatoes-scraper", "rotten-tomatoes-scraper", "rottentomatoes-data", "rotten-tomatoes-data", "rottentomatoes-movie-tv-discovery", "rottentomatoes-browse-filters", "rottentomatoes-critic-profiles", "rottentomatoes-reviews", "rottentomatoes-title-details"]
 requires-python = ">=3.10"

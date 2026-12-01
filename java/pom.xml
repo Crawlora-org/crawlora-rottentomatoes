@@ -8,7 +8,7 @@
   <version>0.1.0</version>
   <packaging>jar</packaging>
   <name>Crawlora Rotten Tomatoes Java Client</name>
-  <description>Java client for Crawlora's hosted Rotten Tomatoes API, with movie and TV discovery, browse filters, critic profiles, reviews, and title details. Requires a Crawlora API key.</description>
+  <description>Java client for Crawlora's hosted Rotten Tomatoes API. Access movie and TV discovery, browse filters, critic profiles, reviews, and title details. Requires a Crawlora API key.</description>
   <url>https://crawlora.net/?utm_source=maven-central&amp;utm_medium=referral&amp;utm_campaign=platform-clients&amp;utm_content=rottentomatoes-java-homepage</url>
   <licenses><license><name>MIT License</name><url>https://opensource.org/licenses/MIT</url><distribution>repo</distribution></license></licenses>
   <developers><developer><name>Crawlora</name><organization>Crawlora</organization><organizationUrl>https://crawlora.net/?utm_source=maven-central&amp;utm_medium=referral&amp;utm_campaign=platform-clients&amp;utm_content=rottentomatoes-java-organization-homepage</organizationUrl></developer></developers>

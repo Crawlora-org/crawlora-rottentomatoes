@@ -1,6 +1,6 @@
 {
   "name": "crawlora/rottentomatoes",
-  "description": "Crawlora Rotten Tomatoes API client with 29 endpoints for movie and TV discovery, browse filters, critic profiles, reviews, and title details",
+  "description": "PHP client for Crawlora's hosted Rotten Tomatoes API. Access movie and TV discovery, browse filters, critic profiles, reviews, and title details.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -44,6 +44,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=rottentomatoes-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-rottentomatoes",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=rottentomatoes-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-rottentomatoes/blob/main/php/README.md"
   }
 }

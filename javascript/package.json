@@ -1,7 +1,7 @@
 {
   "name": "@crawlora-org/rottentomatoes",
   "version": "0.1.0",
-  "description": "Crawlora Rotten Tomatoes API client with 29 endpoints for movie and TV discovery, browse filters, critic profiles, reviews, and title details",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted Rotten Tomatoes API. Access movie and TV discovery, browse filters, critic profiles, reviews, and title details.",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=rottentomatoes-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-rottentomatoes/issues" },
   "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "rottentomatoes", "rotten-tomatoes", "rottentomatoes-api", "rotten-tomatoes-api", "rottentomatoes-scraper", "rotten-tomatoes-scraper", "rottentomatoes-data", "rotten-tomatoes-data", "rottentomatoes-movie-tv-discovery", "rottentomatoes-browse-filters", "rottentomatoes-critic-profiles", "rottentomatoes-reviews", "rottentomatoes-title-details"],

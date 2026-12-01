@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.name = "crawlora-rottentomatoes"
   spec.version = Crawlora::Rottentomatoes::VERSION
   spec.summary = "Rotten Tomatoes API client for Crawlora (29 endpoints)"
-  spec.description = "Ruby client for Crawlora's hosted Rotten Tomatoes API. Covers movie and TV discovery, browse filters, critic profiles, reviews, and title details across 29 endpoints."
+  spec.description = "Ruby client for Crawlora's hosted Rotten Tomatoes API. Access movie and TV discovery, browse filters, critic profiles, reviews, and title details. Requires a Crawlora API key."
   spec.authors = ["Crawlora"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.6"
